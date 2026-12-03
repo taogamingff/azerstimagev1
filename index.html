@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AZERST — Image Upload</title>
+<title>AZERST — Media Upload</title>
 <link rel="icon" href="https://azerst-image-vn.vercel.app/images/AVATA_AZERST.png">
 
 <style>
@@ -197,12 +196,14 @@ h1{
   font-size:15px;
   margin-bottom:6px;
   text-shadow:0 1px 2px rgba(255,255,255,.8);
+  text-align:center;
 }
 
 .upload-zone p{
   color:#444;
   font-size:12px;
   text-shadow:0 1px 2px rgba(255,255,255,.8);
+  text-align:center;
 }
 
 #file{display:none}
@@ -304,6 +305,95 @@ h1{
   font-size:11px;
   color:#777;
   margin-top:5px;
+}
+
+/* CÀI ĐẶT ĐƯỜNG DẪN */
+
+.path-settings{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:14px 12px;
+  background:rgba(255,255,255,.4);
+  border:1.5px solid rgba(217,56,40,.2);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+}
+
+.path-settings h3{
+  font-size:13px;
+  color:var(--red);
+  margin-bottom:2px;
+}
+
+.setting-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.setting-row label{
+  font-size:12px;
+  color:#444;
+  min-width:80px;
+}
+
+.setting-row label.chk{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:auto;
+  cursor:pointer;
+}
+
+.setting-row label.chk input[type="checkbox"]{
+  cursor:pointer;
+  width:16px;
+  height:16px;
+  accent-color:var(--red);
+}
+
+.setting-row input[type="text"],
+.setting-row input[type="date"]{
+  flex:1;
+  min-width:0;
+  padding:9px 11px;
+  background:rgba(255,255,255,.85);
+  border:1.5px solid rgba(217,56,40,.3);
+  color:#222;
+  outline:none;
+  font-family:var(--font-body);
+  font-size:12px;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+}
+
+.setting-row input[type="date"]:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.setting-row input[type="text"]:focus,
+.setting-row input[type="date"]:focus{
+  border-color:var(--orange);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(255,94,58,.1);
+}
+
+.path-preview{
+  font-size:11px;
+  color:#555;
+  padding:6px 8px;
+  background:rgba(217,56,40,.06);
+  border-radius:6px;
+  word-break:break-all;
+  line-height:1.5;
+}
+
+.path-preview code{
+  color:var(--red);
+  font-family:monospace;
+  font-size:11px;
+  font-weight:bold;
 }
 
 /* TIẾN TRÌNH */
@@ -412,10 +502,12 @@ h1{
   border:1px solid rgba(0,0,0,.1);
 }
 
-.thumb img{
+.thumb img,
+.thumb video{
   width:100%;
   height:100%;
   object-fit:cover;
+  display:block;
 }
 
 .info{
@@ -432,6 +524,14 @@ h1{
   overflow:hidden;
   text-overflow:ellipsis;
   margin-bottom:4px;
+}
+
+.f-path{
+  font-size:10px;
+  color:#777;
+  overflow-wrap:anywhere;
+  margin-bottom:4px;
+  font-family:monospace;
 }
 
 .f-status{
@@ -559,6 +659,7 @@ h1{
   :root{--cut:18px}
   .content-area{padding:20px 15px}
   .btn-copy-all{padding:12px;font-size:14px}
+  .setting-row label{min-width:100%;}
 }
 </style>
 </head>
@@ -575,26 +676,48 @@ h1{
     <div class="header">
       <img class="logo" src="https://azerst-image-vn.vercel.app/images/AVATA_AZERST.png" alt="Azerst">
       <h1>AZERST UPLOAD</h1>
-      <p class="desc">Tải ảnh nhanh, nhận link trực tiếp</p>
+      <p class="desc">Tải ảnh / video nhanh, nhận link trực tiếp</p>
     </div>
 
     <label class="upload-zone" for="file" id="dropZone">
-      <h3>Chọn hoặc kéo thả nhiều ảnh</h3>
-      <p>Hỗ trợ PNG, JPG, WEBP (Tối đa 10GB)</p>
+      <h3>Chọn hoặc kéo thả ảnh / video</h3>
+      <p>Hỗ trợ PNG, JPG, WEBP, GIF, AVIF, MP4, WEBM, MOV...</p>
     </label>
 
-    <input id="file" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
+    <input id="file" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif,video/mp4,video/webm,video/ogg,video/quicktime,video/x-msvideo,video/x-matroska,video/x-m4v">
 
     <div class="staging-section" id="stagingSection">
       <div class="staging-header">
-        <h3>DANH SÁCH ẢNH ĐÃ CHỌN</h3>
-        <p>Đặt tên riêng cho từng ảnh trước khi xử lý.</p>
+        <h3>DANH SÁCH ĐÃ CHỌN</h3>
+        <p>Đặt tên riêng cho từng file trước khi xử lý.</p>
       </div>
 
       <div id="stagingList"></div>
 
+      <!-- CÀI ĐẶT ĐƯỜNG DẪN -->
+      <div class="path-settings">
+        <h3>TUỲ CHỌN ĐƯỜNG DẪN</h3>
+
+        <div class="setting-row">
+          <label for="folderInput">Thư mục:</label>
+          <input type="text" id="folderInput" placeholder="VD: BooyahPass (để trống nếu không cần)" autocomplete="off">
+        </div>
+
+        <div class="setting-row">
+          <label class="chk">
+            <input type="checkbox" id="useDate">
+            Thêm ngày (YYYYMMDD)
+          </label>
+          <input type="date" id="dateInput">
+        </div>
+
+        <div class="path-preview" id="pathPreview">
+          Đường dẫn: <code>/images/ten-file.png</code>
+        </div>
+      </div>
+
       <button class="btn-copy-all" id="btnProcess" type="button">
-        XỬ LÝ ẢNH
+        XỬ LÝ FILE
       </button>
     </div>
 
@@ -604,7 +727,7 @@ h1{
 
     <div id="resultSection" class="result-section">
       <button class="btn-copy-all" id="btnCopyAll" style="display:none" type="button">
-        SAO CHÉP TẤT CẢ ẢNH
+        SAO CHÉP TẤT CẢ LINK
       </button>
 
       <div id="filesList" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -628,7 +751,10 @@ const IMAGE_SERVER = "https://azerst-image-vn.vercel.app";
 const MAX_SIZE = 10 * 1024 * 1024 * 1024;
 
 const ALLOWED_EXTS = [
-  "png","jpg","jpeg","webp","gif","avif"
+  /* Ảnh */
+  "png","jpg","jpeg","webp","gif","avif",
+  /* Video */
+  "mp4","webm","ogv","ogg","mov","avi","mkv","m4v"
 ];
 
 const MAX_CONCURRENT = 5;
@@ -644,6 +770,11 @@ const dropZone = $("dropZone");
 const stagingSection = $("stagingSection");
 const stagingList = $("stagingList");
 const btnProcess = $("btnProcess");
+
+const folderInput = $("folderInput");
+const useDate = $("useDate");
+const dateInput = $("dateInput");
+const pathPreview = $("pathPreview");
 
 const resultSection = $("resultSection");
 const filesList = $("filesList");
@@ -717,16 +848,101 @@ async function loadUploadSDK(){
 }
 
 /* =====================================================
-   TÊN ẢNH VÀ TIỆN ÍCH
+   TIỆN ÍCH ĐƯỜNG DẪN
    ===================================================== */
 
-function imageURL(filename){
+/**
+ * Tạo URL đầy đủ từ đường dẫn tương đối có thể chứa "/".
+ * Ví dụ: "BooyahPass/20261201/photo.png"
+ * → https://azerst-image-vn.vercel.app/images/BooyahPass/20261201/photo.png
+ */
+function imageURL(filePath){
 
-  return IMAGE_SERVER +
-    "/images/" +
-    encodeURIComponent(filename);
+  const encoded = String(filePath)
+    .split("/")
+    .filter(Boolean)
+    .map(segment => encodeURIComponent(segment))
+    .join("/");
+
+  return IMAGE_SERVER + "/images/" + encoded;
 
 }
+
+/**
+ * Làm sạch tên thư mục. Cho phép "/" để tạo nhiều cấp.
+ * Chỉ giữ chữ cái, số, gạch dưới, gạch ngang.
+ */
+function cleanFolder(value){
+
+  if(!value) return "";
+
+  return value.trim()
+    .split("/")
+    .map(seg => seg.trim()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"")
+      .replace(/đ/g,"d")
+      .replace(/Đ/g,"D")
+      .replace(/\s+/g,"_")
+      .replace(/[^A-Za-z0-9_-]/g,"")
+      .replace(/_+/g,"_")
+      .replace(/-+/g,"-")
+      .replace(/^[-_]+|[-_]+$/g,"")
+    )
+    .filter(Boolean)
+    .join("/");
+
+}
+
+/**
+ * Chuyển value input date (YYYY-MM-DD) thành YYYYMMDD.
+ */
+function formatDateValue(value){
+
+  if(!value){
+
+    const now = new Date();
+
+    return (
+      now.getFullYear() +
+      String(now.getMonth() + 1).padStart(2,"0") +
+      String(now.getDate()).padStart(2,"0")
+    );
+
+  }
+
+  return value.replace(/-/g,"");
+
+}
+
+/**
+ * Tạo đường dẫn tương đối (path) cuối cùng cho 1 file.
+ * Ví dụ: "BooyahPass/20261201/photo.png"
+ * Hoặc:  "photo.png"
+ */
+function buildPath(filename){
+
+  const parts = [];
+
+  const folder = cleanFolder(folderInput.value);
+
+  if(folder){
+    parts.push(folder);
+  }
+
+  if(useDate.checked){
+    parts.push(formatDateValue(dateInput.value));
+  }
+
+  parts.push(filename);
+
+  return parts.join("/");
+
+}
+
+/* =====================================================
+   TÊN ẢNH VÀ TIỆN ÍCH
+   ===================================================== */
 
 function randomName(){
 
@@ -745,11 +961,7 @@ function randomName(){
 
 /*
   Cho phép:
-  A-Z
-  a-z
-  0-9
-  _
-  -
+  A-Z, a-z, 0-9, _, -
 */
 
 function cleanName(value){
@@ -777,7 +989,14 @@ function getExt(file){
     "image/jpg":"jpg",
     "image/webp":"webp",
     "image/gif":"gif",
-    "image/avif":"avif"
+    "image/avif":"avif",
+    "video/mp4":"mp4",
+    "video/webm":"webm",
+    "video/ogg":"ogv",
+    "video/quicktime":"mov",
+    "video/x-msvideo":"avi",
+    "video/x-matroska":"mkv",
+    "video/x-m4v":"m4v"
   };
 
   if(typeMap[file.type]){
@@ -795,6 +1014,12 @@ function getExt(file){
   }
 
   return "png";
+}
+
+function isVideoFile(file){
+
+  return (file.type || "").startsWith("video/");
+
 }
 
 function delay(ms){
@@ -870,7 +1095,7 @@ function getErrorMessage(error){
   }
 
   if(msg.includes("413") || msg.includes("too large")){
-    return "Ảnh vượt quá giới hạn máy chủ.";
+    return "File vượt quá giới hạn máy chủ.";
   }
 
   if(msg.includes("429")){
@@ -946,10 +1171,71 @@ async function copyText(text){
 }
 
 /* =====================================================
+   PREVIEW ĐA PHƯƠNG TIỆN (ảnh hoặc video)
+   ===================================================== */
+
+function createMediaPreview(file, previewSrc, className){
+
+  if(isVideoFile(file)){
+
+    const video = document.createElement("video");
+
+    video.className = className;
+    video.src = previewSrc;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+
+    video.addEventListener("loadedmetadata",() => {
+
+      try{
+        video.currentTime = Math.min(
+          0.1,
+          (video.duration || 0) * 0.1
+        );
+      }catch(_){}
+
+    });
+
+    video.addEventListener("error",() => {
+
+      const ph = document.createElement("img");
+
+      ph.className = className;
+      ph.src = IMAGE_SERVER + "/images/AVATA_AZERST.png";
+      ph.alt = "";
+
+      if(video.parentNode){
+        video.parentNode.replaceChild(ph,video);
+      }
+
+    });
+
+    return video;
+
+  }
+
+  const img = document.createElement("img");
+
+  img.className = className;
+  img.src = previewSrc;
+  img.alt = "";
+
+  img.onerror = () => {
+
+    img.src = IMAGE_SERVER + "/images/AVATA_AZERST.png";
+
+  };
+
+  return img;
+
+}
+
+/* =====================================================
    TẠO ITEM KẾT QUẢ
    ===================================================== */
 
-function createItem(file,filename){
+function createItem(file,filename,path){
 
   const id = ++idCounter;
 
@@ -964,19 +1250,11 @@ function createItem(file,filename){
   const thumb = document.createElement("div");
   thumb.className = "thumb";
 
-  const img = document.createElement("img");
+  const previewSrc = URL.createObjectURL(file);
 
-  img.src = URL.createObjectURL(file);
-  img.alt = "";
+  const media = createMediaPreview(file,previewSrc,"");
 
-  img.onerror = () => {
-
-    img.src =
-      IMAGE_SERVER + "/images/AVATA_AZERST.png";
-
-  };
-
-  thumb.appendChild(img);
+  thumb.appendChild(media);
 
   const info = document.createElement("div");
   info.className = "info";
@@ -986,6 +1264,11 @@ function createItem(file,filename){
   name.className = "f-name";
   name.title = filename;
   name.textContent = filename;
+
+  const pathEl = document.createElement("div");
+
+  pathEl.className = "f-path";
+  pathEl.textContent = "/" + path;
 
   const status = document.createElement("div");
 
@@ -1017,7 +1300,7 @@ function createItem(file,filename){
   retry.type = "button";
   retry.textContent = "Thử lại";
 
-  info.append(name,status,track,retry);
+  info.append(name,pathEl,status,track,retry);
 
   top.append(thumb,info);
 
@@ -1061,7 +1344,34 @@ function createItem(file,filename){
 }
 
 /* =====================================================
-   DANH SÁCH ẢNH CHỜ
+   PREVIEW ĐƯỜNG DẪN
+   ===================================================== */
+
+function updatePathPreview(){
+
+  const folder = cleanFolder(folderInput.value);
+
+  const parts = [];
+
+  if(folder){
+    parts.push(folder);
+  }
+
+  if(useDate.checked){
+    parts.push(formatDateValue(dateInput.value));
+  }
+
+  parts.push("ten-file.png");
+
+  pathPreview.innerHTML =
+    "Đường dẫn: <code>/images/" +
+    parts.map(s => s.replace(/[<>&]/g,"")).join("/") +
+    "</code>";
+
+}
+
+/* =====================================================
+   DANH SÁCH FILE CHỜ
    ===================================================== */
 
 function renderStagedFiles(){
@@ -1088,11 +1398,11 @@ function renderStagedFiles(){
 
     top.className = "stage-top";
 
-    const img = document.createElement("img");
-
-    img.className = "stage-thumb";
-    img.src = item.preview;
-    img.alt = "Ảnh xem trước";
+    const media = createMediaPreview(
+      item.file,
+      item.preview,
+      "stage-thumb"
+    );
 
     const info = document.createElement("div");
 
@@ -1108,7 +1418,7 @@ function renderStagedFiles(){
     input.className = "stage-name-input";
     input.type = "text";
     input.maxLength = 50;
-    input.placeholder = "Nhập tên ảnh muốn lưu...";
+    input.placeholder = "Nhập tên file muốn lưu...";
     input.value = item.name;
 
     input.addEventListener("input",() => {
@@ -1122,7 +1432,8 @@ function renderStagedFiles(){
     ext.className = "stage-ext";
 
     ext.textContent =
-      "Định dạng: ." + getExt(item.file);
+      (isVideoFile(item.file) ? "Video" : "Ảnh") +
+      " — Định dạng: ." + getExt(item.file);
 
     info.append(original,input,ext);
 
@@ -1131,7 +1442,7 @@ function renderStagedFiles(){
     remove.className = "stage-remove";
     remove.type = "button";
     remove.textContent = "×";
-    remove.title = "Xóa ảnh này";
+    remove.title = "Xóa file này";
 
     remove.addEventListener("click",() => {
 
@@ -1141,11 +1452,11 @@ function renderStagedFiles(){
 
       renderStagedFiles();
 
-      showToast("Đã xóa ảnh khỏi danh sách!");
+      showToast("Đã xóa file khỏi danh sách!");
 
     });
 
-    top.append(img,info,remove);
+    top.append(media,info,remove);
 
     div.appendChild(top);
 
@@ -1154,12 +1465,12 @@ function renderStagedFiles(){
   });
 
   btnProcess.textContent =
-    `XỬ LÝ ${stagedFiles.length} ẢNH`;
+    `XỬ LÝ ${stagedFiles.length} FILE`;
 
 }
 
 /* =====================================================
-   CHỌN NHIỀU ẢNH
+   CHỌN NHIỀU FILE
    ===================================================== */
 
 function handleFiles(inputFiles){
@@ -1176,13 +1487,9 @@ function handleFiles(inputFiles){
 
       const ext = getExt(file);
 
-      const isImage =
-        file.type.startsWith("image/") ||
-        ALLOWED_EXTS.includes(ext);
+      if(!ALLOWED_EXTS.includes(ext)){
 
-      if(!isImage || !ALLOWED_EXTS.includes(ext)){
-
-        showToast(`File "${file.name}" không phải ảnh được hỗ trợ!`);
+        showToast(`File "${file.name}" không phải ảnh/video được hỗ trợ!`);
 
         continue;
 
@@ -1228,7 +1535,7 @@ function handleFiles(inputFiles){
       renderStagedFiles();
 
       showToast(
-        `Đã thêm ${addedCount} ảnh vào danh sách!`
+        `Đã thêm ${addedCount} file vào danh sách!`
       );
 
     }
@@ -1237,7 +1544,7 @@ function handleFiles(inputFiles){
 
     console.error("HANDLE FILE ERROR:",error);
 
-    showToast("Lỗi khi thêm ảnh!");
+    showToast("Lỗi khi thêm file!");
 
   }
 
@@ -1307,7 +1614,7 @@ function updateUI(){
   btnCopyAll.disabled = success === 0;
 
   btnCopyAll.textContent =
-    `SAO CHÉP TẤT CẢ ẢNH (${success}/${total})`;
+    `SAO CHÉP TẤT CẢ LINK (${success}/${total})`;
 
 }
 
@@ -1339,7 +1646,7 @@ function setStatus(id,message,type=""){
 }
 
 /* =====================================================
-   UPLOAD MỘT ẢNH
+   UPLOAD MỘT FILE
    ===================================================== */
 
 async function uploadSingle(entry){
@@ -1347,7 +1654,8 @@ async function uploadSingle(entry){
   const {
     id,
     file,
-    filename
+    filename,
+    path
   } = entry;
 
   const itemEl = filesList.querySelector(
@@ -1410,8 +1718,9 @@ async function uploadSingle(entry){
 
       const upload = await loadUploadSDK();
 
+      /* Upload vào Blob với đầy đủ path (folder/date/filename) */
       const result = await upload(
-        `images/${filename}`,
+        `images/${path}`,
         file,
         {
           access:"public",
@@ -1458,12 +1767,8 @@ async function uploadSingle(entry){
 
       }
 
-      /*
-       * Giữ cấu trúc URL ảnh của hệ thống AZERST.
-       * API /images/ trên máy chủ cần hỗ trợ đường dẫn này.
-       */
-
-      const finalURL = imageURL(filename);
+      /* URL cuối cùng phản ánh đúng path đã chọn */
+      const finalURL = imageURL(path);
 
       entry.url = finalURL;
       entry.status = "success";
@@ -1492,7 +1797,7 @@ async function uploadSingle(entry){
     }catch(error){
 
       console.error(
-        `UPLOAD ERROR ${filename} - ${attempt}:`,
+        `UPLOAD ERROR ${path} - ${attempt}:`,
         error
       );
 
@@ -1614,7 +1919,7 @@ function processQueue(){
 }
 
 /* =====================================================
-   XỬ LÝ ẢNH
+   XỬ LÝ FILE
    ===================================================== */
 
 btnProcess.addEventListener("click",async() => {
@@ -1623,7 +1928,7 @@ btnProcess.addEventListener("click",async() => {
 
   if(stagedFiles.length === 0){
 
-    showToast("Vui lòng chọn ảnh trước!");
+    showToast("Vui lòng chọn file trước!");
 
     return;
 
@@ -1640,7 +1945,7 @@ btnProcess.addEventListener("click",async() => {
     const existingNames = new Set(
 
       uploads.map(item =>
-        item.filename.toLowerCase()
+        item.path.toLowerCase()
       )
 
     );
@@ -1665,8 +1970,11 @@ btnProcess.addEventListener("click",async() => {
 
       let suffix = 2;
 
+      /* Tránh trùng path trong cùng phiên */
       while(
-        existingNames.has(filename.toLowerCase())
+        existingNames.has(
+          buildPath(filename).toLowerCase()
+        )
       ){
 
         filename =
@@ -1676,13 +1984,17 @@ btnProcess.addEventListener("click",async() => {
 
       }
 
+      /* Path đầy đủ: thư mục? / ngày? / tên file */
+      const path = buildPath(filename);
+
       existingNames.add(
-        filename.toLowerCase()
+        path.toLowerCase()
       );
 
       const {div,id} = createItem(
         item.file,
-        filename
+        filename,
+        path
       );
 
       filesList.appendChild(div);
@@ -1692,6 +2004,7 @@ btnProcess.addEventListener("click",async() => {
         id,
         file:item.file,
         filename,
+        path,
         url:null,
         status:"pending"
 
@@ -1715,7 +2028,7 @@ btnProcess.addEventListener("click",async() => {
       updateGlobalProgress();
 
       showToast(
-        `Bắt đầu xử lý ${addedCount} ảnh!`
+        `Bắt đầu xử lý ${addedCount} file!`
       );
 
       processQueue();
@@ -1726,7 +2039,7 @@ btnProcess.addEventListener("click",async() => {
 
     console.error("PROCESS ERROR:",error);
 
-    showToast("Có lỗi khi xử lý ảnh!");
+    showToast("Có lỗi khi xử lý file!");
 
   }finally{
 
@@ -1736,15 +2049,47 @@ btnProcess.addEventListener("click",async() => {
 
     btnProcess.textContent =
       stagedFiles.length
-        ? `XỬ LÝ ${stagedFiles.length} ẢNH`
-        : "XỬ LÝ ẢNH";
+        ? `XỬ LÝ ${stagedFiles.length} FILE`
+        : "XỬ LÝ FILE";
 
   }
 
 });
 
 /* =====================================================
-   CHỌN ẢNH
+   CÀI ĐẶT ĐƯỜNG DẪN — SỰ KIỆN
+   ===================================================== */
+
+folderInput.addEventListener("input",updatePathPreview);
+
+useDate.addEventListener("change",() => {
+
+  dateInput.disabled = !useDate.checked;
+
+  updatePathPreview();
+
+});
+
+dateInput.addEventListener("change",updatePathPreview);
+
+/* Khởi tạo ngày hôm nay */
+(function initDate(){
+
+  const now = new Date();
+
+  dateInput.value =
+    now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2,"0") + "-" +
+    String(now.getDate()).padStart(2,"0");
+
+  dateInput.disabled = true;
+
+  updatePathPreview();
+
+})();
+
+/* =====================================================
+   CHỌN FILE
    ===================================================== */
 
 fileInput.addEventListener("change",event => {
@@ -1800,7 +2145,7 @@ filesList.addEventListener("click",async event => {
   const retryBtn =
     event.target.closest("[data-retry]");
 
-  /* COPY MỘT ẢNH */
+  /* COPY MỘT FILE */
 
   if(copyBtn){
 
@@ -1824,7 +2169,7 @@ filesList.addEventListener("click",async event => {
 
   }
 
-  /* XÓA ẢNH */
+  /* XÓA FILE */
 
   if(removeBtn){
 
@@ -1837,7 +2182,7 @@ filesList.addEventListener("click",async event => {
     if(entry?.status === "uploading"){
 
       showToast(
-        "Ảnh đang tải lên, vui lòng chờ!"
+        "File đang tải lên, vui lòng chờ!"
       );
 
       return;
@@ -1847,12 +2192,12 @@ filesList.addEventListener("click",async event => {
     const itemEl =
       removeBtn.closest(".file-item");
 
-    const img =
-      itemEl?.querySelector(".thumb img");
+    const media =
+      itemEl?.querySelector(".thumb img, .thumb video");
 
-    if(img?.src.startsWith("blob:")){
+    if(media?.src && media.src.startsWith("blob:")){
 
-      URL.revokeObjectURL(img.src);
+      URL.revokeObjectURL(media.src);
 
     }
 
@@ -1926,12 +2271,12 @@ filesList.addEventListener("click",async event => {
 });
 
 /* =====================================================
-   SAO CHÉP TẤT CẢ ẢNH
+   SAO CHÉP TẤT CẢ LINK
    ===================================================== */
 
 btnCopyAll.addEventListener("click",async() => {
 
-  const successfulImages = uploads.filter(
+  const successfulItems = uploads.filter(
 
     item =>
       item.status === "success" &&
@@ -1939,24 +2284,24 @@ btnCopyAll.addEventListener("click",async() => {
 
   );
 
-  if(successfulImages.length === 0){
+  if(successfulItems.length === 0){
 
     showToast(
-      "Chưa có ảnh nào tải lên thành công!"
+      "Chưa có file nào tải lên thành công!"
     );
 
     return;
 
   }
 
-  const formattedText = successfulImages
+  const formattedText = successfulItems
 
     .map((item,index) => {
 
-      const imageName =
+      const nameOnly =
         item.filename.replace(/\.[^.]+$/,"");
 
-      return `${index + 1}. ${imageName}
+      return `${index + 1}. ${nameOnly}
 -- LINK : ${item.url}`;
 
     })
@@ -1968,8 +2313,8 @@ btnCopyAll.addEventListener("click",async() => {
   showToast(
 
     success
-      ? `Đã sao chép ${successfulImages.length} ảnh thành công!`
-      : "Không thể sao chép danh sách ảnh!"
+      ? `Đã sao chép ${successfulItems.length} link thành công!`
+      : "Không thể sao chép danh sách link!"
 
   );
 
