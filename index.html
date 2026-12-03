@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -57,11 +58,6 @@ body{
   align-items:center;
   padding:40px 15px;
   -webkit-font-smoothing:antialiased;
-  -webkit-tap-highlight-color:transparent;
-}
-
-button, input, label, .upload-zone, .modal-text-btn{
-  touch-action:manipulation;
 }
 
 .glow{
@@ -117,7 +113,6 @@ button, input, label, .upload-zone, .modal-text-btn{
   background:linear-gradient(115deg,transparent 0%,transparent 25%,rgba(255,255,255,.4) 42%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.4) 58%,transparent 75%,transparent 100%);
   animation:sheen 8s ease-in-out infinite;
   opacity:.6;
-  pointer-events:none;
 }
 
 @keyframes sheen{
@@ -186,7 +181,7 @@ h1{
   border:2px solid rgba(255,94,58,.4);
   box-shadow:inset 0 0 25px rgba(255,94,58,.1),0 8px 32px rgba(217,56,40,.1);
   cursor:pointer;
-  transition:background .3s ease, border-color .3s ease, box-shadow .3s ease;
+  transition:all .4s ease;
   position:relative;
 }
 
@@ -194,6 +189,7 @@ h1{
   background:rgba(255,255,255,.3);
   border-color:var(--orange);
   box-shadow:inset 0 0 35px rgba(255,94,58,.25),0 12px 40px rgba(217,56,40,.2);
+  transform:translateY(-3px) scale(1.01);
 }
 
 .upload-zone h3{
@@ -201,14 +197,12 @@ h1{
   font-size:15px;
   margin-bottom:6px;
   text-shadow:0 1px 2px rgba(255,255,255,.8);
-  text-align:center;
 }
 
 .upload-zone p{
   color:#444;
   font-size:12px;
   text-shadow:0 1px 2px rgba(255,255,255,.8);
-  text-align:center;
 }
 
 #file{display:none}
@@ -263,7 +257,6 @@ h1{
   border-radius:7px;
   background:#eee;
   border:1px solid rgba(0,0,0,.1);
-  display:block;
 }
 
 .stage-info{
@@ -354,7 +347,7 @@ h1{
   font-size:15px;
   letter-spacing:1px;
   cursor:pointer;
-  transition:filter .3s, transform .3s;
+  transition:.3s;
   box-shadow:0 6px 15px rgba(217,56,40,.3);
 }
 
@@ -385,7 +378,7 @@ h1{
   border:1.5px solid rgba(255,255,255,.9);
   clip-path:polygon(0 0,calc(100% - var(--item-cut)) 0,100% var(--item-cut),100% 100%,var(--item-cut) 100%,0 calc(100% - var(--item-cut)));
   position:relative;
-  transition:background .3s;
+  transition:.3s;
   animation:slideIn .3s ease;
 }
 
@@ -419,12 +412,10 @@ h1{
   border:1px solid rgba(0,0,0,.1);
 }
 
-.thumb img,
-.thumb video{
+.thumb img{
   width:100%;
   height:100%;
   object-fit:cover;
-  display:block;
 }
 
 .info{
@@ -454,7 +445,6 @@ h1{
 
 .f-status.ok{color:#1a7f37}
 .f-status.err{color:var(--red);font-weight:bold}
-.f-status.warn{color:#d97706;font-weight:bold}
 
 .progress-track{
   width:100%;
@@ -491,61 +481,38 @@ h1{
 
 .url-box{display:none;width:100%}
 
-/* URL GROUP — input + 2 nút đều vát góc, có khoảng nhỏ giữa */
 .url-group{
   display:flex;
-  gap:6px;
-  align-items:stretch;
-  width:100%;
+  background:rgba(255,255,255,.7);
+  border:1.5px solid rgba(217,56,40,.3);
+  clip-path:polygon(var(--item-cut) 0,100% 0,100% calc(100% - var(--item-cut)),calc(100% - var(--item-cut)) 100%,0 100%,0 var(--item-cut));
+  overflow:hidden;
 }
 
 .f-url{
   flex:1;
   padding:10px 12px;
-  background:rgba(255,255,255,.85);
-  border:1.5px solid rgba(217,56,40,.3);
+  background:transparent;
+  border:none;
   color:var(--red);
   font-family:var(--font-body);
   font-size:12px;
   outline:none;
-  min-width:0;
-  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  width:100%;
 }
 
-.url-actions{
-  display:flex;
-  gap:6px;
-  flex-shrink:0;
-}
-
-.btn-copy,
-.btn-open{
+.btn-copy{
+  background:var(--red);
   border:none;
-  background:linear-gradient(135deg,var(--red),var(--orange));
   color:#fff;
-  padding:0 14px;
+  padding:0 16px;
   cursor:pointer;
   font-family:var(--font-body);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:.8px;
-  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
-  transition:filter .2s;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  white-space:nowrap;
+  font-size:13px;
+  transition:.2s;
 }
 
-.btn-copy:hover,
-.btn-open:hover{
-  filter:brightness(1.15);
-}
-
-.btn-copy:active,
-.btn-open:active{
-  filter:brightness(.9);
-}
+.btn-copy:hover{background:var(--orange)}
 
 .remove-btn{
   position:absolute;
@@ -555,10 +522,9 @@ h1{
   border:none;
   color:#888;
   cursor:pointer;
-  transition:color .2s;
+  transition:.2s;
   font-size:18px;
   line-height:1;
-  padding:2px 6px;
 }
 
 .remove-btn:hover{color:var(--red)}
@@ -577,8 +543,8 @@ h1{
   box-shadow:0 10px 30px rgba(0,0,0,.3);
   opacity:0;
   pointer-events:none;
-  transition:opacity .3s ease, transform .3s cubic-bezier(.175,.885,.32,1.275);
-  z-index:400;
+  transition:.3s cubic-bezier(.175,.885,.32,1.275);
+  z-index:100;
   width:max-content;
   max-width:90%;
   text-align:center;
@@ -589,180 +555,10 @@ h1{
   transform:translate(-50%,0);
 }
 
-/* ============================================
-   MODAL PREVIEW — vát góc, link trên / ảnh giữa / nút chữ dưới
-   ============================================ */
-
-.modal-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(10,10,15,.78);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  z-index:300;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transition:opacity .3s ease, visibility 0s linear .3s;
-  padding:20px;
-}
-
-.modal-overlay.show{
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-  transition:opacity .3s ease, visibility 0s linear 0s;
-}
-
-.modal-wrap{
-  width:min(700px,100%);
-  max-height:calc(100vh - 40px);
-  display:flex;
-  flex-direction:column;
-  pointer-events:none;
-}
-
-.modal-box{
-  pointer-events:auto;
-  flex:1;
-  min-height:0;
-  filter:drop-shadow(0 25px 60px rgba(0,0,0,.55));
-  display:flex;
-  flex-direction:column;
-  transform:scale(.95) translateY(10px);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1);
-}
-
-.modal-overlay.show .modal-box{
-  transform:scale(1) translateY(0);
-}
-
-.modal-box-inner{
-  background:#fff;
-  clip-path:polygon(
-    24px 0, 100% 0,
-    100% calc(100% - 24px),
-    calc(100% - 24px) 100%,
-    0 100%, 0 24px
-  );
-  display:flex;
-  flex-direction:column;
-  min-height:0;
-  overflow:hidden;
-  flex:1;
-}
-
-.modal-link{
-  flex-shrink:0;
-  padding:14px 20px;
-  border:none;
-  background:#fff;
-  color:var(--red);
-  font-family:var(--font-body);
-  font-size:12px;
-  outline:none;
-  width:100%;
-  text-align:center;
-  border-bottom:1px solid #f0f0f0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.modal-media{
-  flex:1;
-  min-height:220px;
-  background:
-    linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255,255,255,.03) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.03) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.03) 75%),
-    #0d0d12;
-  background-size:20px 20px;
-  background-position:0 0, 0 10px, 10px -10px, -10px 0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  position:relative;
-}
-
-.modal-media img,
-.modal-media video{
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-  display:block;
-}
-
-.modal-actions{
-  display:flex;
-  justify-content:center;
-  gap:40px;
-  padding:16px;
-  background:#fff;
-  border-top:1px solid #f0f0f0;
-  flex-shrink:0;
-}
-
-.modal-text-btn{
-  background:transparent;
-  border:none;
-  color:#555;
-  font-family:var(--font-body);
-  font-size:14px;
-  letter-spacing:1.5px;
-  cursor:pointer;
-  padding:6px 14px;
-  transition:color .2s;
-}
-
-.modal-text-btn:hover{color:var(--red)}
-.modal-text-btn:active{transform:scale(.96)}
-
-/* FOOTER */
-
-.azerst-footer{
-  margin-top:10px;
-  padding:15px;
-  text-align:center;
-  font-size:11px;
-  color:#888;
-  letter-spacing:.5px;
-  font-family:var(--font-body);
-}
-
-.azerst-footer strong{
-  color:var(--red);
-}
-
 @media(max-width:500px){
   :root{--cut:18px}
   .content-area{padding:20px 15px}
   .btn-copy-all{padding:12px;font-size:14px}
-  .btn-copy,
-  .btn-open{
-    padding:0 10px;
-    font-size:10px;
-  }
-  .modal-box-inner{
-    clip-path:polygon(
-      18px 0, 100% 0,
-      100% calc(100% - 18px),
-      calc(100% - 18px) 100%,
-      0 100%, 0 18px
-    );
-  }
-  .modal-actions{
-    gap:24px;
-    padding:14px;
-  }
-  .modal-text-btn{
-    font-size:13px;
-    letter-spacing:1.2px;
-  }
 }
 </style>
 </head>
@@ -783,31 +579,22 @@ h1{
     </div>
 
     <label class="upload-zone" for="file" id="dropZone">
-      <h3>Chọn hoặc kéo thả nhiều file</h3>
-      <p>Hỗ trợ PNG, JPG, WEBP, GIF, AVIF, MP4, WEBM, MOV... (Tối đa 10GB)</p>
+      <h3>Chọn hoặc kéo thả nhiều ảnh</h3>
+      <p>Hỗ trợ PNG, JPG, WEBP (Tối đa 10GB)</p>
     </label>
 
-    <input id="file" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif,video/mp4,video/webm,video/ogg,video/quicktime,video/x-msvideo,video/x-matroska,video/x-m4v">
+    <input id="file" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
 
     <div class="staging-section" id="stagingSection">
       <div class="staging-header">
-        <h3>DANH SÁCH ĐÃ CHỌN</h3>
-        <p>Đặt tên riêng cho từng file trước khi xử lý.</p>
+        <h3>DANH SÁCH ẢNH ĐÃ CHỌN</h3>
+        <p>Đặt tên riêng cho từng ảnh trước khi xử lý.</p>
       </div>
 
       <div id="stagingList"></div>
 
-      <div class="bulk-name-section">
-        <h3>ĐỒNG BỘ TÊN HÀNG LOẠT</h3>
-        <p>Nhập tên chung, các file phía sau tự thêm _2, _3, _4...</p>
-        <div class="bulk-name-row">
-          <input type="text" id="bulkNameInput" placeholder="Nhập tên chung (VD: avatar)" autocomplete="off">
-          <button id="btnBulkName" type="button">ĐỒNG BỘ</button>
-        </div>
-      </div>
-
       <button class="btn-copy-all" id="btnProcess" type="button">
-        XỬ LÝ FILE
+        XỬ LÝ ẢNH
       </button>
     </div>
 
@@ -817,32 +604,12 @@ h1{
 
     <div id="resultSection" class="result-section">
       <button class="btn-copy-all" id="btnCopyAll" style="display:none" type="button">
-        SAO CHÉP TẤT CẢ LINK
+        SAO CHÉP TẤT CẢ ẢNH
       </button>
 
       <div id="filesList" style="display:flex;flex-direction:column;gap:12px"></div>
     </div>
 
-  </div>
-</div>
-
-<footer class="azerst-footer">
-  © 2026 <strong>AZERST</strong> — Bản quyền thuộc về AZERST. All rights reserved.
-</footer>
-
-<!-- MODAL PREVIEW -->
-<div class="modal-overlay" id="previewModal">
-  <div class="modal-wrap">
-    <div class="modal-box">
-      <div class="modal-box-inner">
-        <input class="modal-link" id="modalUrlInput" readonly>
-        <div class="modal-media" id="modalMedia"></div>
-        <div class="modal-actions">
-          <button class="modal-text-btn" id="modalCopyBtn" type="button">COPY</button>
-          <button class="modal-text-btn" id="modalCloseBtn" type="button">ĐÓNG</button>
-        </div>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -854,16 +621,20 @@ h1{
    AZERST UPLOAD
    ===================================================== */
 
+/* CẤU HÌNH */
+
 const IMAGE_SERVER = "https://azerst-image-vn.vercel.app";
+
 const MAX_SIZE = 10 * 1024 * 1024 * 1024;
+
 const ALLOWED_EXTS = [
-  "png","jpg","jpeg","webp","gif","avif",
-  "mp4","webm","ogv","ogg","mov","avi","mkv","m4v"
+  "png","jpg","jpeg","webp","gif","avif"
 ];
+
 const MAX_CONCURRENT = 5;
 const MAX_RETRIES = 5;
-const SDK_LOAD_TIMEOUT = 15000;       // 15s
-const UPLOAD_TIMEOUT = 15 * 60 * 1000; // 15 phút
+
+/* ELEMENT */
 
 const $ = id => document.getElementById(id);
 
@@ -874,9 +645,6 @@ const stagingSection = $("stagingSection");
 const stagingList = $("stagingList");
 const btnProcess = $("btnProcess");
 
-const bulkNameInput = $("bulkNameInput");
-const btnBulkName = $("btnBulkName");
-
 const resultSection = $("resultSection");
 const filesList = $("filesList");
 const btnCopyAll = $("btnCopyAll");
@@ -886,11 +654,7 @@ const toast = $("toast");
 const globalTrack = $("globalProgressTrack");
 const globalFill = $("globalProgressFill");
 
-const previewModal = $("previewModal");
-const modalMedia = $("modalMedia");
-const modalUrlInput = $("modalUrlInput");
-const modalCopyBtn = $("modalCopyBtn");
-const modalCloseBtn = $("modalCloseBtn");
+/* STATE */
 
 let uploads = [];
 let stagedFiles = [];
@@ -902,57 +666,49 @@ let processing = false;
 let uploadFunction = null;
 let sdkLoading = null;
 let toastTimer = null;
-let modalCurrentUrl = "";
 
 /* =====================================================
-   TIMEOUT WRAPPER
-   ===================================================== */
-
-function withTimeout(promise, ms, message){
-  let timer;
-  const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(message || "timeout")), ms);
-  });
-  return Promise.race([
-    promise.finally(() => clearTimeout(timer)),
-    timeout
-  ]);
-}
-
-/* =====================================================
-   TẢI THƯ VIỆN VERCEL BLOB (có preload + timeout)
+   TẢI THƯ VIỆN VERCEL BLOB
    ===================================================== */
 
 async function loadUploadSDK(){
 
-  if(uploadFunction) return uploadFunction;
-  if(sdkLoading) return sdkLoading;
+  if(uploadFunction){
+    return uploadFunction;
+  }
+
+  if(sdkLoading){
+    return sdkLoading;
+  }
 
   sdkLoading = (async() => {
 
     try{
 
-      const module = await withTimeout(
-        import("https://esm.sh/@vercel/blob@2.8.0/client"),
-        SDK_LOAD_TIMEOUT,
-        "Tải thư viện upload quá lâu."
+      const module = await import(
+        "https://esm.sh/@vercel/blob@2.8.0/client"
       );
 
       if(typeof module.upload !== "function"){
-        throw new Error("Không tìm thấy hàm upload của Vercel Blob.");
+        throw new Error(
+          "Không tìm thấy hàm upload của Vercel Blob."
+        );
       }
 
       uploadFunction = module.upload;
+
       return uploadFunction;
 
     }catch(error){
 
-      console.error("SDK ERROR:", error);
+      console.error("SDK ERROR:",error);
+
       sdkLoading = null;
 
       throw new Error(
-        "Không tải được thư viện upload. Kiểm tra kết nối mạng rồi thử lại."
+        "Không tải được thư viện upload. Hãy kiểm tra kết nối mạng."
       );
+
     }
 
   })();
@@ -961,22 +717,45 @@ async function loadUploadSDK(){
 }
 
 /* =====================================================
-   TIỆN ÍCH
+   TÊN ẢNH VÀ TIỆN ÍCH
    ===================================================== */
 
 function imageURL(filename){
-  return IMAGE_SERVER + "/images/" + encodeURIComponent(filename);
+
+  return IMAGE_SERVER +
+    "/images/" +
+    encodeURIComponent(filename);
+
 }
 
 function randomName(){
+
   const chars =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-  const bytes = crypto.getRandomValues(new Uint8Array(12));
-  return Array.from(bytes, byte => chars[byte % chars.length]).join("");
+
+  const bytes =
+    crypto.getRandomValues(new Uint8Array(12));
+
+  return Array.from(
+    bytes,
+    byte => chars[byte % chars.length]
+  ).join("");
+
 }
 
+/*
+  Cho phép:
+  A-Z
+  a-z
+  0-9
+  _
+  -
+*/
+
 function cleanName(value){
+
   if(!value) return "";
+
   return value.trim()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g,"")
@@ -987,128 +766,195 @@ function cleanName(value){
     .replace(/_+/g,"_")
     .replace(/-+/g,"-")
     .replace(/^[-_]+|[-_]+$/g,"");
+
 }
 
 function getExt(file){
+
   const typeMap = {
-    "image/png":"png","image/jpeg":"jpg","image/jpg":"jpg","image/webp":"webp",
-    "image/gif":"gif","image/avif":"avif","video/mp4":"mp4","video/webm":"webm",
-    "video/ogg":"ogv","video/quicktime":"mov","video/x-msvideo":"avi",
-    "video/x-matroska":"mkv","video/x-m4v":"m4v"
+    "image/png":"png",
+    "image/jpeg":"jpg",
+    "image/jpg":"jpg",
+    "image/webp":"webp",
+    "image/gif":"gif",
+    "image/avif":"avif"
   };
-  if(typeMap[file.type]) return typeMap[file.type];
-  const parts = file.name.split(".");
-  if(parts.length > 1){
-    const ext = parts.pop().toLowerCase();
-    return ext === "jpeg" ? "jpg" : ext;
+
+  if(typeMap[file.type]){
+    return typeMap[file.type];
   }
+
+  const parts = file.name.split(".");
+
+  if(parts.length > 1){
+
+    const ext = parts.pop().toLowerCase();
+
+    return ext === "jpeg" ? "jpg" : ext;
+
+  }
+
   return "png";
 }
 
-function isVideoFile(file){
-  return (file.type || "").startsWith("video/");
+function delay(ms){
+
+  return new Promise(resolve => {
+    setTimeout(resolve,ms);
+  });
+
 }
 
-function delay(ms){
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
+/* =====================================================
+   THÔNG BÁO
+   ===================================================== */
 
 function showToast(message){
+
   toast.textContent = message;
+
   toast.classList.add("show");
+
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+
+  toastTimer = setTimeout(() => {
+
+    toast.classList.remove("show");
+
+  },3000);
+
 }
+
+/* =====================================================
+   PHÂN TÍCH LỖI
+   ===================================================== */
 
 function getErrorMessage(error){
-  const raw = String(error?.message || error || "");
+
+  const raw = String(
+    error?.message || error || ""
+  );
+
   const msg = raw.toLowerCase();
 
-  if(msg.includes("failed to retrieve the client token") || msg.includes("client token"))
-    return "API không cấp được token upload. Hãy kiểm tra file api/upload.js trên Vercel.";
-  if(msg.includes("failed to fetch") || msg.includes("networkerror") || msg.includes("network error") || msg.includes("load failed"))
+  if(
+    msg.includes("failed to retrieve the client token") ||
+    msg.includes("client token")
+  ){
+    return "API không cấp được token upload. Kiểm tra backend Vercel.";
+  }
+
+  if(
+    msg.includes("failed to fetch") ||
+    msg.includes("networkerror") ||
+    msg.includes("network error") ||
+    msg.includes("load failed")
+  ){
     return "Không kết nối được máy chủ. Kiểm tra mạng, CORS và API.";
-  if(msg.includes("timeout") || msg.includes("quá lâu"))
-    return "Máy chủ phản hồi quá chậm. Thử lại sau.";
-  if(msg.includes("unauthorized") || msg.includes("401")) return "API từ chối xác thực. Kiểm tra token.";
-  if(msg.includes("forbidden") || msg.includes("403")) return "Không có quyền upload lên Blob.";
-  if(msg.includes("not found") || msg.includes("404")) return "Không tìm thấy API upload /api/upload.";
-  if(msg.includes("413") || msg.includes("too large")) return "File vượt quá giới hạn máy chủ.";
-  if(msg.includes("429")) return "Máy chủ đang giới hạn yêu cầu. Hãy thử lại sau.";
-  if(msg.includes("500") || msg.includes("502") || msg.includes("503") || msg.includes("504"))
+  }
+
+  if(msg.includes("timeout")){
+    return "Máy chủ phản hồi quá chậm.";
+  }
+
+  if(msg.includes("unauthorized") || msg.includes("401")){
+    return "API từ chối xác thực. Kiểm tra token.";
+  }
+
+  if(msg.includes("forbidden") || msg.includes("403")){
+    return "Không có quyền upload lên Blob.";
+  }
+
+  if(msg.includes("not found") || msg.includes("404")){
+    return "Không tìm thấy API upload /api/upload.";
+  }
+
+  if(msg.includes("413") || msg.includes("too large")){
+    return "Ảnh vượt quá giới hạn máy chủ.";
+  }
+
+  if(msg.includes("429")){
+    return "Máy chủ đang giới hạn yêu cầu. Hãy thử lại sau.";
+  }
+
+  if(
+    msg.includes("500") ||
+    msg.includes("502") ||
+    msg.includes("503") ||
+    msg.includes("504")
+  ){
     return "Máy chủ Vercel đang gặp sự cố.";
-  if(msg.includes("already exists"))
-    return "File đã tồn tại trên máy chủ. Hệ thống sẽ thử lại với tên khác.";
-  return raw.length > 150 ? raw.slice(0,150) : (raw || "Lỗi không xác định.");
+  }
+
+  return raw.length > 150
+    ? raw.slice(0,150)
+    : raw || "Lỗi không xác định.";
+
 }
+
+/* =====================================================
+   SAO CHÉP
+   ===================================================== */
 
 async function copyText(text){
+
   try{
+
     if(navigator.clipboard && window.isSecureContext){
+
       await navigator.clipboard.writeText(text);
+
       return true;
+
     }
+
   }catch(error){
-    console.warn("Clipboard API:", error);
+
+    console.warn("Clipboard API:",error);
+
   }
+
   try{
+
     const textarea = document.createElement("textarea");
+
     textarea.value = text;
+
     textarea.style.position = "fixed";
     textarea.style.left = "-9999px";
+
     document.body.appendChild(textarea);
+
     textarea.focus();
     textarea.select();
-    const success = document.execCommand("copy");
-    textarea.remove();
-    return success;
-  }catch(error){
-    console.error("COPY ERROR:", error);
-    return false;
-  }
-}
 
-function makeMediaElement(file, src, className){
-  if(isVideoFile(file)){
-    const video = document.createElement("video");
-    if(className) video.className = className;
-    video.src = src;
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    video.addEventListener("loadedmetadata", () => {
-      try{
-        video.currentTime = Math.min(0.1, (video.duration || 0) * 0.1);
-      }catch(_){}
-    });
-    video.addEventListener("error", () => {
-      const ph = document.createElement("img");
-      if(className) ph.className = className;
-      ph.src = IMAGE_SERVER + "/images/AVATA_AZERST.png";
-      ph.alt = "";
-      if(video.parentNode) video.parentNode.replaceChild(ph, video);
-    });
-    return video;
+    const success =
+      document.execCommand("copy");
+
+    textarea.remove();
+
+    return success;
+
+  }catch(error){
+
+    console.error("COPY ERROR:",error);
+
+    return false;
+
   }
-  const img = document.createElement("img");
-  if(className) img.className = className;
-  img.src = src;
-  img.alt = "";
-  img.onerror = () => {
-    img.src = IMAGE_SERVER + "/images/AVATA_AZERST.png";
-  };
-  return img;
+
 }
 
 /* =====================================================
    TẠO ITEM KẾT QUẢ
    ===================================================== */
 
-function createItem(file, filename){
+function createItem(file,filename){
 
   const id = ++idCounter;
 
   const div = document.createElement("div");
+
   div.className = "file-item";
   div.dataset.id = id;
 
@@ -1118,88 +964,104 @@ function createItem(file, filename){
   const thumb = document.createElement("div");
   thumb.className = "thumb";
 
-  const previewSrc = URL.createObjectURL(file);
-  const media = makeMediaElement(file, previewSrc, "");
-  thumb.appendChild(media);
+  const img = document.createElement("img");
+
+  img.src = URL.createObjectURL(file);
+  img.alt = "";
+
+  img.onerror = () => {
+
+    img.src =
+      IMAGE_SERVER + "/images/AVATA_AZERST.png";
+
+  };
+
+  thumb.appendChild(img);
 
   const info = document.createElement("div");
   info.className = "info";
 
   const name = document.createElement("div");
+
   name.className = "f-name";
   name.title = filename;
   name.textContent = filename;
 
   const status = document.createElement("div");
+
   status.className = "f-status";
   status.id = `st-${id}`;
 
   const statusText = document.createElement("span");
+
   statusText.textContent = "Đang chờ...";
+
   status.appendChild(statusText);
 
   const track = document.createElement("div");
+
   track.className = "progress-track";
   track.id = `track-${id}`;
 
   const fill = document.createElement("div");
+
   fill.className = "progress-fill";
   fill.id = `fill-${id}`;
+
   track.appendChild(fill);
 
   const retry = document.createElement("button");
+
   retry.className = "btn-retry";
   retry.dataset.retry = id;
   retry.type = "button";
   retry.textContent = "Thử lại";
 
-  info.append(name, status, track, retry);
-  top.append(thumb, info);
+  info.append(name,status,track,retry);
+
+  top.append(thumb,info);
 
   const urlBox = document.createElement("div");
+
   urlBox.className = "url-box";
   urlBox.id = `box-${id}`;
 
   const urlGroup = document.createElement("div");
+
   urlGroup.className = "url-group";
 
   const urlInput = document.createElement("input");
+
   urlInput.className = "f-url";
   urlInput.id = `url-${id}`;
   urlInput.readOnly = true;
 
-  const urlActions = document.createElement("div");
-  urlActions.className = "url-actions";
-
   const copyButton = document.createElement("button");
+
   copyButton.className = "btn-copy";
   copyButton.dataset.copy = id;
   copyButton.type = "button";
   copyButton.textContent = "COPY";
 
-  const openButton = document.createElement("button");
-  openButton.className = "btn-open";
-  openButton.dataset.open = id;
-  openButton.type = "button";
-  openButton.textContent = "MỞ";
+  urlGroup.append(urlInput,copyButton);
 
-  urlActions.append(copyButton, openButton);
-  urlGroup.append(urlInput, urlActions);
   urlBox.appendChild(urlGroup);
 
   const removeButton = document.createElement("button");
+
   removeButton.className = "remove-btn";
   removeButton.dataset.remove = id;
   removeButton.type = "button";
   removeButton.textContent = "×";
 
-  div.append(top, urlBox, removeButton);
+  div.append(top,urlBox,removeButton);
 
-  return {div, id};
+  return {div,id};
+
 }
 
 /* =====================================================
-   DANH SÁCH FILE CHỜ
+   DANH SÁCH ẢNH CHỜ
    ===================================================== */
 
 function renderStagedFiles(){
@@ -1207,101 +1069,97 @@ function renderStagedFiles(){
   stagingList.innerHTML = "";
 
   if(stagedFiles.length === 0){
+
     stagingSection.style.display = "none";
+
     return;
+
   }
 
   stagingSection.style.display = "flex";
 
-  stagedFiles.forEach((item, index) => {
+  stagedFiles.forEach((item,index) => {
 
     const div = document.createElement("div");
+
     div.className = "stage-item";
 
     const top = document.createElement("div");
+
     top.className = "stage-top";
 
-    const media = makeMediaElement(item.file, item.preview, "stage-thumb");
+    const img = document.createElement("img");
+
+    img.className = "stage-thumb";
+    img.src = item.preview;
+    img.alt = "Ảnh xem trước";
 
     const info = document.createElement("div");
+
     info.className = "stage-info";
 
     const original = document.createElement("div");
+
     original.className = "stage-original";
     original.textContent = item.file.name;
 
     const input = document.createElement("input");
+
     input.className = "stage-name-input";
     input.type = "text";
     input.maxLength = 50;
-    input.placeholder = "Nhập tên file muốn lưu...";
+    input.placeholder = "Nhập tên ảnh muốn lưu...";
     input.value = item.name;
 
-    input.addEventListener("input", () => {
+    input.addEventListener("input",() => {
+
       item.name = input.value;
+
     });
 
     const ext = document.createElement("div");
-    ext.className = "stage-ext";
-    ext.textContent = (isVideoFile(item.file) ? "Video" : "Ảnh") +
-      " — Định dạng: ." + getExt(item.file);
 
-    info.append(original, input, ext);
+    ext.className = "stage-ext";
+
+    ext.textContent =
+      "Định dạng: ." + getExt(item.file);
+
+    info.append(original,input,ext);
 
     const remove = document.createElement("button");
+
     remove.className = "stage-remove";
     remove.type = "button";
     remove.textContent = "×";
-    remove.title = "Xóa file này";
+    remove.title = "Xóa ảnh này";
 
-    remove.addEventListener("click", () => {
+    remove.addEventListener("click",() => {
+
       URL.revokeObjectURL(item.preview);
-      stagedFiles.splice(index, 1);
+
+      stagedFiles.splice(index,1);
+
       renderStagedFiles();
-      showToast("Đã xóa file khỏi danh sách!");
+
+      showToast("Đã xóa ảnh khỏi danh sách!");
+
     });
 
-    top.append(media, info, remove);
+    top.append(img,info,remove);
+
     div.appendChild(top);
+
     stagingList.appendChild(div);
+
   });
 
-  btnProcess.textContent = `XỬ LÝ ${stagedFiles.length} FILE`;
+  btnProcess.textContent =
+    `XỬ LÝ ${stagedFiles.length} ẢNH`;
+
 }
 
 /* =====================================================
-   ĐỒNG BỘ TÊN
-   ===================================================== */
-
-btnBulkName.addEventListener("click", () => {
-
-  if(stagedFiles.length === 0){
-    showToast("Chưa có file nào trong danh sách!");
-    return;
-  }
-
-  const raw = bulkNameInput.value.trim();
-
-  if(!raw){
-    showToast("Vui lòng nhập tên chung!");
-    return;
-  }
-
-  const baseName = cleanName(raw) || "file";
-
-  stagedFiles.forEach((item, index) => {
-    item.name = index === 0 ? baseName : `${baseName}_${index + 1}`;
-  });
-
-  stagingList.querySelectorAll(".stage-name-input").forEach((inputEl, i) => {
-    if(stagedFiles[i]) inputEl.value = stagedFiles[i].name;
-  });
-
-  showToast(`Đã đồng bộ tên cho ${stagedFiles.length} file`);
-});
-
-/* =====================================================
-   CHỌN FILE
+   CHỌN NHIỀU ẢNH
    ===================================================== */
 
 function handleFiles(inputFiles){
@@ -1309,6 +1167,7 @@ function handleFiles(inputFiles){
   try{
 
     const validFiles = Array.from(inputFiles || []);
+
     if(!validFiles.length) return;
 
     let addedCount = 0;
@@ -1317,43 +1176,75 @@ function handleFiles(inputFiles){
 
       const ext = getExt(file);
 
-      if(!ALLOWED_EXTS.includes(ext)){
-        showToast(`File "${file.name}" không được hỗ trợ!`);
+      const isImage =
+        file.type.startsWith("image/") ||
+        ALLOWED_EXTS.includes(ext);
+
+      if(!isImage || !ALLOWED_EXTS.includes(ext)){
+
+        showToast(`File "${file.name}" không phải ảnh được hỗ trợ!`);
+
         continue;
+
       }
 
       if(file.size === 0){
+
         showToast(`File "${file.name}" bị trống!`);
+
         continue;
+
       }
 
       if(file.size > MAX_SIZE){
+
         showToast(`File "${file.name}" quá 10GB!`);
+
         continue;
+
       }
 
-      const originalName = file.name.replace(/\.[^.]+$/, "");
+      const originalName =
+        file.name.replace(/\.[^.]+$/,"");
+
       const preview = URL.createObjectURL(file);
 
-      stagedFiles.push({ file, name: cleanName(originalName), preview });
+      stagedFiles.push({
+
+        file,
+        name:cleanName(originalName),
+        preview
+
+      });
+
       addedCount++;
+
     }
 
     fileInput.value = "";
 
     if(addedCount > 0){
+
       renderStagedFiles();
-      showToast(`Đã thêm ${addedCount} file vào danh sách!`);
+
+      showToast(
+        `Đã thêm ${addedCount} ảnh vào danh sách!`
+      );
+
     }
 
   }catch(error){
-    console.error("HANDLE FILE ERROR:", error);
-    showToast("Lỗi khi thêm file!");
+
+    console.error("HANDLE FILE ERROR:",error);
+
+    showToast("Lỗi khi thêm ảnh!");
+
   }
+
 }
 
 /* =====================================================
-   TIẾN TRÌNH / UI
+   TIẾN TRÌNH TỔNG
    ===================================================== */
 
 function updateGlobalProgress(){
@@ -1361,84 +1252,141 @@ function updateGlobalProgress(){
   const total = uploads.length;
 
   if(total === 0){
+
     globalTrack.style.display = "none";
     globalFill.style.width = "0%";
+
     return;
+
   }
 
   const done = uploads.filter(item =>
+
     item.status === "success" ||
-    item.status === "error" ||
-    item.status === "updating"
+    item.status === "error"
+
   ).length;
 
-  const percent = Math.round(done / total * 100);
+  const percent = Math.round(
+    done / total * 100
+  );
+
   globalFill.style.width = percent + "%";
-  globalTrack.style.display = done === total ? "none" : "block";
+
+  globalTrack.style.display =
+    done === total ? "none" : "block";
+
 }
+
+/* =====================================================
+   CẬP NHẬT GIAO DIỆN
+   ===================================================== */
 
 function updateUI(){
 
   const total = uploads.length;
 
   if(total === 0){
+
     resultSection.style.display = "none";
     btnCopyAll.style.display = "none";
+
     return;
+
   }
 
   resultSection.style.display = "flex";
   btnCopyAll.style.display = "block";
 
-  const success = uploads.filter(item => item.status === "success").length;
+  const success = uploads.filter(
+
+    item => item.status === "success"
+
+  ).length;
+
   btnCopyAll.disabled = success === 0;
-  btnCopyAll.textContent = `SAO CHÉP TẤT CẢ LINK (${success}/${total})`;
-}
 
-function setStatus(id, message, type=""){
-  const element = $(`st-${id}`);
-  if(!element) return;
+  btnCopyAll.textContent =
+    `SAO CHÉP TẤT CẢ ẢNH (${success}/${total})`;
 
-  element.className = "f-status" + (type ? " " + type : "");
-
-  let span = element.querySelector("span");
-  if(!span){
-    span = document.createElement("span");
-    element.appendChild(span);
-  }
-  span.textContent = message;
 }
 
 /* =====================================================
-   UPLOAD MỘT FILE (có timeout + retry)
+   CẬP NHẬT TRẠNG THÁI
+   ===================================================== */
+
+function setStatus(id,message,type=""){
+
+  const element = $(`st-${id}`);
+
+  if(!element) return;
+
+  element.className =
+    "f-status" + (type ? " " + type : "");
+
+  let span = element.querySelector("span");
+
+  if(!span){
+
+    span = document.createElement("span");
+
+    element.appendChild(span);
+
+  }
+
+  span.textContent = message;
+
+}
+
+/* =====================================================
+   UPLOAD MỘT ẢNH
    ===================================================== */
 
 async function uploadSingle(entry){
 
-  const { id, file, filename } = entry;
+  const {
+    id,
+    file,
+    filename
+  } = entry;
 
-  const itemEl = filesList.querySelector(`.file-item[data-id="${id}"]`);
+  const itemEl = filesList.querySelector(
+    `.file-item[data-id="${id}"]`
+  );
 
   if(!itemEl){
+
     entry.status = "error";
+
     updateUI();
     updateGlobalProgress();
+
     return;
+
   }
 
   const boxEl = $(`box-${id}`);
   const urlEl = $(`url-${id}`);
   const trackEl = $(`track-${id}`);
   const fillEl = $(`fill-${id}`);
-  const retryBtn = itemEl.querySelector(".btn-retry");
+
+  const retryBtn =
+    itemEl.querySelector(".btn-retry");
 
   entry.status = "uploading";
-  setStatus(id, "Đang kết nối máy chủ...");
 
-  if(retryBtn) retryBtn.style.display = "none";
+  setStatus(id,"Đang kết nối máy chủ...");
+
+  if(retryBtn){
+    retryBtn.style.display = "none";
+  }
+
   trackEl.style.display = "block";
+
   fillEl.style.width = "0%";
-  fillEl.style.background = "linear-gradient(90deg,var(--red),var(--orange))";
+
+  fillEl.style.background =
+    "linear-gradient(90deg,var(--red),var(--orange))";
 
   updateUI();
   updateGlobalProgress();
@@ -1446,412 +1394,593 @@ async function uploadSingle(entry){
   for(let attempt = 1; attempt <= MAX_RETRIES; attempt++){
 
     if(!document.body.contains(itemEl)){
+
       entry.status = "removed";
+
       return;
+
     }
 
     try{
 
-      setStatus(id, `Đang tải máy chủ (${attempt}/${MAX_RETRIES})...`);
+      setStatus(
+        id,
+        `Đang tải máy chủ (${attempt}/${MAX_RETRIES})...`
+      );
 
       const upload = await loadUploadSDK();
 
-      // Thêm addRandomSuffix: true để tránh lỗi "This blob already exists"
-      const result = await withTimeout(
-        upload(
-          `images/${filename}`,
-          file,
-          {
-            access: "public",
-            handleUploadUrl: IMAGE_SERVER + "/api/upload",
-            multipart: true,
-            addRandomSuffix: true, // Tự động thêm hậu tố ngẫu nhiên
-            onUploadProgress(progress){
-              if(!progress || !document.body.contains(itemEl)) return;
-              const percent = Math.max(0, Math.min(100, Math.round(progress.percentage || 0)));
-              fillEl.style.width = percent + "%";
-              setStatus(id, `Đang tải lên... ${percent}%`);
+      const result = await upload(
+        `images/${filename}`,
+        file,
+        {
+          access:"public",
+
+          handleUploadUrl:
+            IMAGE_SERVER + "/api/upload",
+
+          multipart:true,
+
+          onUploadProgress(progress){
+
+            if(
+              !progress ||
+              !document.body.contains(itemEl)
+            ){
+              return;
             }
+
+            const percent = Math.max(
+              0,
+              Math.min(
+                100,
+                Math.round(progress.percentage || 0)
+              )
+            );
+
+            fillEl.style.width = percent + "%";
+
+            setStatus(
+              id,
+              `Đang tải lên... ${percent}%`
+            );
+
           }
-        ),
-        UPLOAD_TIMEOUT,
-        "Upload quá thời gian cho phép."
+
+        }
       );
 
       if(!result || !result.url){
-        throw new Error("Máy chủ không trả về kết quả upload hợp lệ.");
+
+        throw new Error(
+          "Máy chủ không trả về kết quả upload hợp lệ."
+        );
+
       }
 
+      /*
+       * Giữ cấu trúc URL ảnh của hệ thống AZERST.
+       * API /images/ trên máy chủ cần hỗ trợ đường dẫn này.
+       */
+
       const finalURL = imageURL(filename);
+
       entry.url = finalURL;
       entry.status = "success";
 
       urlEl.value = finalURL;
+
       boxEl.style.display = "block";
+
       fillEl.style.width = "100%";
+
       trackEl.style.display = "none";
 
-      setStatus(id, "Tải lên thành công", "ok");
+      setStatus(
+        id,
+        "Tải lên thành công",
+        "ok"
+      );
+
       itemEl.classList.remove("error-item");
 
       updateUI();
       updateGlobalProgress();
+
       return;
 
     }catch(error){
 
-      console.error(`UPLOAD ERROR ${filename} - ${attempt}:`, error);
+      console.error(
+        `UPLOAD ERROR ${filename} - ${attempt}:`,
+        error
+      );
 
       const message = getErrorMessage(error);
 
       if(attempt < MAX_RETRIES){
-        setStatus(id, `Kết nối thất bại. Đang thử lại (${attempt}/${MAX_RETRIES})...`);
+
+        setStatus(
+          id,
+          `Kết nối thất bại. Đang thử lại (${attempt}/${MAX_RETRIES})...`
+        );
+
         fillEl.style.background = "#ffaa00";
-        await delay(Math.min(attempt * 1500, 6000));
+
+        await delay(
+          Math.min(attempt * 1500,6000)
+        );
+
         if(!document.body.contains(itemEl)){
+
           entry.status = "removed";
+
           return;
+
         }
-        fillEl.style.background = "linear-gradient(90deg,var(--red),var(--orange))";
+
+        fillEl.style.background =
+          "linear-gradient(90deg,var(--red),var(--orange))";
+
       }else{
+
         entry.status = "error";
-        setStatus(id, "Lỗi: " + message, "err");
-        if(retryBtn) retryBtn.style.display = "inline-block";
+
+        setStatus(
+          id,
+          "Lỗi: " + message,
+          "err"
+        );
+
+        if(retryBtn){
+          retryBtn.style.display = "inline-block";
+        }
+
         fillEl.style.background = "#ff0000";
+
         itemEl.classList.add("error-item");
+
         showToast(message);
+
       }
+
     }
+
   }
 
   updateUI();
   updateGlobalProgress();
+
 }
 
 /* =====================================================
-   HÀNG ĐỢI
+   HÀNG ĐỢI 5 LUỒNG
    ===================================================== */
 
 function processQueue(){
 
   while(activeUploads < MAX_CONCURRENT){
 
-    const item = uploads.find(entry => entry.status === "pending");
+    const item = uploads.find(
+      entry => entry.status === "pending"
+    );
+
     if(!item) break;
 
     activeUploads++;
+
     item.status = "uploading";
 
     uploadSingle(item)
+
       .catch(error => {
-        console.error("QUEUE ERROR:", error);
+
+        console.error("QUEUE ERROR:",error);
+
         item.status = "error";
-        setStatus(item.id, "Lỗi: " + getErrorMessage(error), "err");
-        const retry = filesList.querySelector(`[data-retry="${item.id}"]`);
-        if(retry) retry.style.display = "inline-block";
+
+        setStatus(
+          item.id,
+          "Lỗi: " + getErrorMessage(error),
+          "err"
+        );
+
+        const retry = filesList.querySelector(
+          `[data-retry="${item.id}"]`
+        );
+
+        if(retry){
+          retry.style.display = "inline-block";
+        }
+
       })
+
       .finally(() => {
-        activeUploads = Math.max(0, activeUploads - 1);
+
+        activeUploads = Math.max(
+          0,
+          activeUploads - 1
+        );
+
         updateUI();
         updateGlobalProgress();
+
         processQueue();
+
       });
+
   }
+
 }
 
 /* =====================================================
-   XỬ LÝ FILE
+   XỬ LÝ ẢNH
    ===================================================== */
 
-btnProcess.addEventListener("click", async() => {
+btnProcess.addEventListener("click",async() => {
 
   if(processing) return;
 
   if(stagedFiles.length === 0){
-    showToast("Vui lòng chọn file trước!");
+
+    showToast("Vui lòng chọn ảnh trước!");
+
     return;
+
   }
 
   processing = true;
+
   btnProcess.disabled = true;
+
   btnProcess.textContent = "ĐANG XỬ LÝ...";
 
   try{
 
-    const existingNames = new Set(uploads.map(item => item.filename.toLowerCase()));
+    const existingNames = new Set(
+
+      uploads.map(item =>
+        item.filename.toLowerCase()
+      )
+
+    );
+
     const batch = [...stagedFiles];
+
     let addedCount = 0;
 
     for(const item of batch){
 
       let name = cleanName(item.name);
-      if(!name) name = randomName();
+
+      if(!name){
+        name = randomName();
+      }
 
       const ext = getExt(item.file);
+
       const baseName = name;
+
       let filename = `${baseName}.${ext}`;
+
       let suffix = 2;
 
-      while(existingNames.has(filename.toLowerCase())){
-        filename = `${baseName}_${suffix}.${ext}`;
+      while(
+        existingNames.has(filename.toLowerCase())
+      ){
+
+        filename =
+          `${baseName}_${suffix}.${ext}`;
+
         suffix++;
+
       }
 
-      existingNames.add(filename.toLowerCase());
+      existingNames.add(
+        filename.toLowerCase()
+      );
 
-      const { div, id } = createItem(item.file, filename);
+      const {div,id} = createItem(
+        item.file,
+        filename
+      );
+
       filesList.appendChild(div);
 
-      const isVideo = isVideoFile(item.file);
+      uploads.push({
 
-      if(isVideo){
-        uploads.push({ id, file: item.file, filename, url: null, status: "updating" });
-        setStatus(id, "ĐANG CẬP NHẬT TÍNH NĂNG", "warn");
-        const track = $(`track-${id}`);
-        if(track) track.style.display = "none";
-      }else{
-        uploads.push({ id, file: item.file, filename, url: null, status: "pending" });
-      }
+        id,
+        file:item.file,
+        filename,
+        url:null,
+        status:"pending"
+
+      });
 
       URL.revokeObjectURL(item.preview);
+
       addedCount++;
+
     }
 
     stagedFiles = [];
+
     renderStagedFiles();
 
     if(addedCount > 0){
 
       resultSection.style.display = "flex";
+
       updateUI();
       updateGlobalProgress();
 
-      const hasPending = uploads.some(u => u.status === "pending");
+      showToast(
+        `Bắt đầu xử lý ${addedCount} ảnh!`
+      );
 
-      if(hasPending){
-        showToast(`Bắt đầu xử lý ${addedCount} file!`);
-        processQueue();
-      }else{
-        showToast(`Đã thêm ${addedCount} file (video đang cập nhật)!`);
-      }
+      processQueue();
+
     }
 
   }catch(error){
-    console.error("PROCESS ERROR:", error);
-    showToast("Có lỗi khi xử lý file!");
+
+    console.error("PROCESS ERROR:",error);
+
+    showToast("Có lỗi khi xử lý ảnh!");
+
   }finally{
+
     processing = false;
+
     btnProcess.disabled = false;
-    btnProcess.textContent = stagedFiles.length
-      ? `XỬ LÝ ${stagedFiles.length} FILE`
-      : "XỬ LÝ FILE";
+
+    btnProcess.textContent =
+      stagedFiles.length
+        ? `XỬ LÝ ${stagedFiles.length} ẢNH`
+        : "XỬ LÝ ẢNH";
+
   }
+
 });
 
 /* =====================================================
-   CHỌN FILE & KÉO THẢ
+   CHỌN ẢNH
    ===================================================== */
 
-fileInput.addEventListener("change", event => {
+fileInput.addEventListener("change",event => {
+
   handleFiles(event.target.files);
+
 });
 
-dropZone.addEventListener("dragover", event => {
+/* =====================================================
+   KÉO THẢ
+   ===================================================== */
+
+dropZone.addEventListener("dragover",event => {
+
   event.preventDefault();
+
   dropZone.classList.add("dragover");
+
 });
 
-dropZone.addEventListener("dragleave", () => {
+dropZone.addEventListener("dragleave",() => {
+
   dropZone.classList.remove("dragover");
+
 });
 
-dropZone.addEventListener("drop", event => {
+dropZone.addEventListener("drop",event => {
+
   event.preventDefault();
+
   dropZone.classList.remove("dragover");
-  if(event.dataTransfer?.files) handleFiles(event.dataTransfer.files);
+
+  if(event.dataTransfer?.files){
+
+    handleFiles(event.dataTransfer.files);
+
+  }
+
 });
 
 /* =====================================================
-   MODAL PREVIEW
+   COPY / XÓA / THỬ LẠI
    ===================================================== */
 
-function openPreviewModal(entry){
+filesList.addEventListener("click",async event => {
 
-  modalCurrentUrl = entry.url;
-  modalMedia.innerHTML = "";
+  const copyBtn =
+    event.target.closest("[data-copy]");
 
-  if(isVideoFile(entry.file)){
-    const video = document.createElement("video");
-    video.src = entry.url;
-    video.controls = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    modalMedia.appendChild(video);
-  }else{
-    const img = document.createElement("img");
-    img.src = entry.url;
-    img.alt = entry.filename;
-    modalMedia.appendChild(img);
-  }
+  const removeBtn =
+    event.target.closest("[data-remove]");
 
-  modalUrlInput.value = entry.url;
-  previewModal.classList.add("show");
-  document.body.style.overflow = "hidden";
-}
+  const retryBtn =
+    event.target.closest("[data-retry]");
 
-function closePreviewModal(){
-  previewModal.classList.remove("show");
-  modalMedia.innerHTML = "";
-  modalCurrentUrl = "";
-  document.body.style.overflow = "";
-}
-
-modalCloseBtn.addEventListener("click", closePreviewModal);
-
-previewModal.addEventListener("click", event => {
-  if(event.target === previewModal) closePreviewModal();
-});
-
-document.addEventListener("keydown", event => {
-  if(event.key === "Escape" && previewModal.classList.contains("show")){
-    closePreviewModal();
-  }
-});
-
-modalCopyBtn.addEventListener("click", async() => {
-  if(!modalCurrentUrl) return;
-  const ok = await copyText(modalCurrentUrl);
-  showToast(ok ? "Đã sao chép link!" : "Không thể sao chép!");
-});
-
-/* =====================================================
-   COPY / MỞ / XÓA / THỬ LẠI
-   ===================================================== */
-
-filesList.addEventListener("click", async event => {
-
-  const copyBtn = event.target.closest("[data-copy]");
-  const openBtn = event.target.closest("[data-open]");
-  const removeBtn = event.target.closest("[data-remove]");
-  const retryBtn = event.target.closest("[data-retry]");
+  /* COPY MỘT ẢNH */
 
   if(copyBtn){
+
     const id = Number(copyBtn.dataset.copy);
-    const entry = uploads.find(item => item.id === id);
+
+    const entry = uploads.find(
+      item => item.id === id
+    );
 
     if(entry?.url){
+
       const success = await copyText(entry.url);
-      showToast(success ? "Sao chép link thành công!" : "Không thể sao chép link!");
-    }else{
-      showToast("Chưa có link để sao chép!");
+
+      showToast(
+        success
+          ? "Sao chép link thành công!"
+          : "Không thể sao chép link!"
+      );
+
     }
+
   }
 
-  if(openBtn){
-    const id = Number(openBtn.dataset.open);
-    const entry = uploads.find(item => item.id === id);
-
-    if(entry?.url){
-      openPreviewModal(entry);
-    }else{
-      showToast("Chưa có link để xem!");
-    }
-  }
+  /* XÓA ẢNH */
 
   if(removeBtn){
+
     const id = Number(removeBtn.dataset.remove);
-    const entry = uploads.find(item => item.id === id);
+
+    const entry = uploads.find(
+      item => item.id === id
+    );
 
     if(entry?.status === "uploading"){
-      showToast("File đang tải lên, vui lòng chờ!");
+
+      showToast(
+        "Ảnh đang tải lên, vui lòng chờ!"
+      );
+
       return;
+
     }
 
-    const itemEl = removeBtn.closest(".file-item");
-    const media = itemEl?.querySelector(".thumb img, .thumb video");
+    const itemEl =
+      removeBtn.closest(".file-item");
 
-    if(media?.src && media.src.startsWith("blob:")){
-      URL.revokeObjectURL(media.src);
+    const img =
+      itemEl?.querySelector(".thumb img");
+
+    if(img?.src.startsWith("blob:")){
+
+      URL.revokeObjectURL(img.src);
+
     }
 
     itemEl?.remove();
-    uploads = uploads.filter(item => item.id !== id);
+
+    uploads = uploads.filter(
+      item => item.id !== id
+    );
 
     updateUI();
     updateGlobalProgress();
+
   }
 
+  /* THỬ LẠI */
+
   if(retryBtn){
+
     const id = Number(retryBtn.dataset.retry);
-    const entry = uploads.find(item => item.id === id);
+
+    const entry = uploads.find(
+      item => item.id === id
+    );
 
     if(entry && entry.status === "error"){
 
       entry.status = "pending";
+
       entry.url = null;
 
-      const itemEl = retryBtn.closest(".file-item");
+      const itemEl =
+        retryBtn.closest(".file-item");
+
       itemEl?.classList.remove("error-item");
 
       const box = $(`box-${id}`);
       const track = $(`track-${id}`);
       const fill = $(`fill-${id}`);
 
-      if(box) box.style.display = "none";
-      if(track) track.style.display = "block";
+      if(box){
+        box.style.display = "none";
+      }
+
+      if(track){
+        track.style.display = "block";
+      }
+
       if(fill){
         fill.style.width = "0%";
-        fill.style.background = "linear-gradient(90deg,var(--red),var(--orange))";
+
+        fill.style.background =
+          "linear-gradient(90deg,var(--red),var(--orange))";
       }
 
       retryBtn.style.display = "none";
-      setStatus(id, "Đang chờ thử lại...");
+
+      setStatus(
+        id,
+        "Đang chờ thử lại..."
+      );
 
       updateUI();
       updateGlobalProgress();
+
       processQueue();
+
     }
+
   }
+
 });
 
 /* =====================================================
-   SAO CHÉP TẤT CẢ
+   SAO CHÉP TẤT CẢ ẢNH
    ===================================================== */
 
-btnCopyAll.addEventListener("click", async() => {
+btnCopyAll.addEventListener("click",async() => {
 
-  const successfulFiles = uploads.filter(item => item.status === "success" && item.url);
+  const successfulImages = uploads.filter(
 
-  if(successfulFiles.length === 0){
-    showToast("Chưa có file nào tải lên thành công!");
+    item =>
+      item.status === "success" &&
+      item.url
+
+  );
+
+  if(successfulImages.length === 0){
+
+    showToast(
+      "Chưa có ảnh nào tải lên thành công!"
+    );
+
     return;
+
   }
 
-  const formattedText = successfulFiles
-    .map((item, index) => {
-      const nameOnly = item.filename.replace(/\.[^.]+$/, "");
-      return `${index + 1}. ${nameOnly}\n-- LINK : ${item.url}`;
+  const formattedText = successfulImages
+
+    .map((item,index) => {
+
+      const imageName =
+        item.filename.replace(/\.[^.]+$/,"");
+
+      return `${index + 1}. ${imageName}
+-- LINK : ${item.url}`;
+
     })
+
     .join("\n\n");
 
   const success = await copyText(formattedText);
 
-  showToast(success
-    ? `Đã sao chép ${successfulFiles.length} file thành công!`
-    : "Không thể sao chép danh sách file!");
+  showToast(
+
+    success
+      ? `Đã sao chép ${successfulImages.length} ảnh thành công!`
+      : "Không thể sao chép danh sách ảnh!"
+
+  );
+
 });
 
 /* =====================================================
-   KHỞI TẠO + PRELOAD SDK
+   KHỞI TẠO
    ===================================================== */
 
 updateUI();
 updateGlobalProgress();
-
-// Preload SDK ngay khi trang vừa load → lúc upload không phải chờ
-loadUploadSDK().catch(() => {
-  console.warn("SDK preload thất bại, sẽ thử lại khi upload.");
-});
 
 console.log("AZERST UPLOAD READY");
 
