@@ -396,6 +396,51 @@ h1{
   font-weight:bold;
 }
 
+/* ĐỒNG BỘ TÊN */
+
+.bulk-name-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.bulk-name-row input{
+  flex:1;
+  min-width:0;
+  padding:9px 11px;
+  background:rgba(255,255,255,.85);
+  border:1.5px solid rgba(217,56,40,.3);
+  color:#222;
+  outline:none;
+  font-family:var(--font-body);
+  font-size:12px;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+}
+
+.bulk-name-row input:focus{
+  border-color:var(--orange);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(255,94,58,.1);
+}
+
+.btn-bulk{
+  background:var(--red);
+  color:#fff;
+  border:none;
+  padding:9px 16px;
+  font-family:var(--font-body);
+  font-size:12px;
+  cursor:pointer;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+  transition:.2s;
+  white-space:nowrap;
+}
+
+.btn-bulk:hover{
+  background:var(--orange);
+}
+
 /* TIẾN TRÌNH */
 
 .global-progress-container{
@@ -699,8 +744,13 @@ h1{
         <h3>TUỲ CHỌN ĐƯỜNG DẪN</h3>
 
         <div class="setting-row">
-          <label for="folderInput">Thư mục:</label>
+          <label for="folderInput">Mục chính:</label>
           <input type="text" id="folderInput" placeholder="VD: BooyahPass (để trống nếu không cần)" autocomplete="off">
+        </div>
+
+        <div class="setting-row">
+          <label for="subFolderInput">Mục phụ:</label>
+          <input type="text" id="subFolderInput" placeholder="VD: SU_KIEN (tùy chọn, có thể dùng /)" autocomplete="off">
         </div>
 
         <div class="setting-row">
@@ -713,6 +763,16 @@ h1{
 
         <div class="path-preview" id="pathPreview">
           Đường dẫn: <code>/images/ten-file.png</code>
+        </div>
+      </div>
+
+      <!-- ĐỒNG BỘ TÊN -->
+      <div class="path-settings">
+        <h3>ĐỒNG BỘ TÊN HÀNG LOẠT</h3>
+        <p style="font-size:11px;color:#666;margin-bottom:2px;">Nhập tên chung, các file sẽ tự thêm _1, _2, _3...</p>
+        <div class="bulk-name-row">
+          <input type="text" id="bulkNameInput" placeholder="Nhập tên chung (VD: avatar)" autocomplete="off">
+          <button class="btn-bulk" id="btnBulkName" type="button">Đồng bộ tên</button>
         </div>
       </div>
 
@@ -741,19 +801,15 @@ h1{
 <script type="module">
 
 /* =====================================================
-   AZERST UPLOAD
+   AZERST UPLOAD — HOÀN CHỈNH
    ===================================================== */
-
-/* CẤU HÌNH */
 
 const IMAGE_SERVER = "https://azerst-image-vn.vercel.app";
 
 const MAX_SIZE = 10 * 1024 * 1024 * 1024;
 
 const ALLOWED_EXTS = [
-  /* Ảnh */
   "png","jpg","jpeg","webp","gif","avif",
-  /* Video */
   "mp4","webm","ogv","ogg","mov","avi","mkv","m4v"
 ];
 
@@ -772,9 +828,13 @@ const stagingList = $("stagingList");
 const btnProcess = $("btnProcess");
 
 const folderInput = $("folderInput");
+const subFolderInput = $("subFolderInput");
 const useDate = $("useDate");
 const dateInput = $("dateInput");
 const pathPreview = $("pathPreview");
+
+const bulkNameInput = $("bulkNameInput");
+const btnBulkName = $("btnBulkName");
 
 const resultSection = $("resultSection");
 const filesList = $("filesList");
@@ -852,25 +912,23 @@ async function loadUploadSDK(){
    ===================================================== */
 
 /**
- * Tạo URL đầy đủ từ đường dẫn tương đối có thể chứa "/".
- * Ví dụ: "BooyahPass/20261201/photo.png"
- * → https://azerst-image-vn.vercel.app/images/BooyahPass/20261201/photo.png
+ * Tạo URL đầy đủ từ pathname.
+ * QUAN TRỌNG: KHÔNG encode dấu "/" — chỉ encode từng segment.
+ * Đây là cách Vercel Blob hiểu đúng cấu trúc thư mục.
  */
 function imageURL(filePath){
 
-  const encoded = String(filePath)
+  const segments = String(filePath)
     .split("/")
     .filter(Boolean)
-    .map(segment => encodeURIComponent(segment))
-    .join("/");
+    .map(segment => encodeURIComponent(segment));
 
-  return IMAGE_SERVER + "/images/" + encoded;
+  return IMAGE_SERVER + "/images/" + segments.join("/");
 
 }
 
 /**
  * Làm sạch tên thư mục. Cho phép "/" để tạo nhiều cấp.
- * Chỉ giữ chữ cái, số, gạch dưới, gạch ngang.
  */
 function cleanFolder(value){
 
@@ -916,18 +974,24 @@ function formatDateValue(value){
 }
 
 /**
- * Tạo đường dẫn tương đối (path) cuối cùng cho 1 file.
- * Ví dụ: "BooyahPass/20261201/photo.png"
- * Hoặc:  "photo.png"
+ * Tạo pathname cuối cùng cho 1 file.
+ * Thứ tự: Mục chính / Mục phụ / Ngày / filename
+ * Ví dụ: BooyahPass/SU_KIEN/20261201/avatar.png
  */
 function buildPath(filename){
 
   const parts = [];
 
-  const folder = cleanFolder(folderInput.value);
+  const mainFolder = cleanFolder(folderInput.value);
 
-  if(folder){
-    parts.push(folder);
+  if(mainFolder){
+    parts.push(mainFolder);
+  }
+
+  const subFolder = cleanFolder(subFolderInput.value);
+
+  if(subFolder){
+    parts.push(subFolder);
   }
 
   if(useDate.checked){
@@ -941,7 +1005,7 @@ function buildPath(filename){
 }
 
 /* =====================================================
-   TÊN ẢNH VÀ TIỆN ÍCH
+   TÊN FILE VÀ TIỆN ÍCH
    ===================================================== */
 
 function randomName(){
@@ -958,11 +1022,6 @@ function randomName(){
   ).join("");
 
 }
-
-/*
-  Cho phép:
-  A-Z, a-z, 0-9, _, -
-*/
 
 function cleanName(value){
 
@@ -1014,6 +1073,7 @@ function getExt(file){
   }
 
   return "png";
+
 }
 
 function isVideoFile(file){
@@ -1075,7 +1135,7 @@ function getErrorMessage(error){
     msg.includes("network error") ||
     msg.includes("load failed")
   ){
-    return "Không kết nối được máy chủ. Kiểm tra mạng, CORS và API.";
+    return "Không kết nối được máy chủ. Kiểm tra mạng và CORS.";
   }
 
   if(msg.includes("timeout")){
@@ -1109,6 +1169,13 @@ function getErrorMessage(error){
     msg.includes("504")
   ){
     return "Máy chủ Vercel đang gặp sự cố.";
+  }
+
+  if(
+    msg.includes("cors") ||
+    msg.includes("access-control")
+  ){
+    return "Lỗi CORS. Kiểm tra cấu hình API cho phép origin của trang.";
   }
 
   return raw.length > 150
@@ -1171,10 +1238,10 @@ async function copyText(text){
 }
 
 /* =====================================================
-   PREVIEW ĐA PHƯƠNG TIỆN (ảnh hoặc video)
+   PREVIEW ĐA PHƯƠNG TIỆN
    ===================================================== */
 
-function createMediaPreview(file, previewSrc, className){
+function createMediaPreview(file,previewSrc,className){
 
   if(isVideoFile(file)){
 
@@ -1349,13 +1416,15 @@ function createItem(file,filename,path){
 
 function updatePathPreview(){
 
-  const folder = cleanFolder(folderInput.value);
-
   const parts = [];
 
-  if(folder){
-    parts.push(folder);
-  }
+  const main = cleanFolder(folderInput.value);
+
+  if(main) parts.push(main);
+
+  const sub = cleanFolder(subFolderInput.value);
+
+  if(sub) parts.push(sub);
 
   if(useDate.checked){
     parts.push(formatDateValue(dateInput.value));
@@ -1468,6 +1537,55 @@ function renderStagedFiles(){
     `XỬ LÝ ${stagedFiles.length} FILE`;
 
 }
+
+/* =====================================================
+   ĐỒNG BỘ TÊN HÀNG LOẠT
+   ===================================================== */
+
+btnBulkName.addEventListener("click",() => {
+
+  const raw = bulkNameInput.value.trim();
+
+  if(!raw){
+
+    showToast("Vui lòng nhập tên chung!");
+
+    return;
+
+  }
+
+  if(stagedFiles.length === 0){
+
+    showToast("Chưa có file nào trong danh sách!");
+
+    return;
+
+  }
+
+  const baseName = cleanName(raw) || randomName();
+
+  stagedFiles.forEach((item,index) => {
+
+    const suffix = index === 0 ? "" : `_${index + 1}`;
+
+    item.name = baseName + suffix;
+
+  });
+
+  /* Cập nhật lại giao diện input */
+  const inputs = stagingList.querySelectorAll(".stage-name-input");
+
+  inputs.forEach((inputEl,i) => {
+
+    inputEl.value = stagedFiles[i].name;
+
+  });
+
+  showToast(
+    `Đã đồng bộ tên cho ${stagedFiles.length} file (${baseName}, ${baseName}_2, ...)`
+  );
+
+});
 
 /* =====================================================
    CHỌN NHIỀU FILE
@@ -1646,7 +1764,7 @@ function setStatus(id,message,type=""){
 }
 
 /* =====================================================
-   UPLOAD MỘT FILE
+   UPLOAD MỘT FILE — FIX LỖI KẾT NỐI
    ===================================================== */
 
 async function uploadSingle(entry){
@@ -1718,17 +1836,27 @@ async function uploadSingle(entry){
 
       const upload = await loadUploadSDK();
 
-      /* Upload vào Blob với đầy đủ path (folder/date/filename) */
+      /*
+       * FIX QUAN TRỌNG:
+       * - pathname PHẢI là đường dẫn tương đối, giữ nguyên dấu "/"
+       *   (KHÔNG encode toàn bộ chuỗi, chỉ encode từng segment nếu cần)
+       * - Thêm addRandomSuffix: false để giữ nguyên tên file
+       * - Thêm allowOverwrite: false để tránh ghi đè
+       */
       const result = await upload(
         `images/${path}`,
         file,
         {
-          access:"public",
+          access: "public",
 
           handleUploadUrl:
             IMAGE_SERVER + "/api/upload",
 
-          multipart:true,
+          multipart: true,
+
+          addRandomSuffix: false,
+
+          allowOverwrite: false,
 
           onUploadProgress(progress){
 
@@ -1767,8 +1895,15 @@ async function uploadSingle(entry){
 
       }
 
-      /* URL cuối cùng phản ánh đúng path đã chọn */
-      const finalURL = imageURL(path);
+      /*
+       * Dùng pathname từ server trả về (nếu có) để build URL chính xác.
+       * Nếu không có, fallback về path đã tính.
+       */
+      const returnedPath =
+        (result.pathname && String(result.pathname).replace(/^images\//,""))
+        || path;
+
+      const finalURL = imageURL(returnedPath);
 
       entry.url = finalURL;
       entry.status = "success";
@@ -1942,7 +2077,7 @@ btnProcess.addEventListener("click",async() => {
 
   try{
 
-    const existingNames = new Set(
+    const existingPaths = new Set(
 
       uploads.map(item =>
         item.path.toLowerCase()
@@ -1972,7 +2107,7 @@ btnProcess.addEventListener("click",async() => {
 
       /* Tránh trùng path trong cùng phiên */
       while(
-        existingNames.has(
+        existingPaths.has(
           buildPath(filename).toLowerCase()
         )
       ){
@@ -1984,10 +2119,10 @@ btnProcess.addEventListener("click",async() => {
 
       }
 
-      /* Path đầy đủ: thư mục? / ngày? / tên file */
+      /* Pathname đầy đủ */
       const path = buildPath(filename);
 
-      existingNames.add(
+      existingPaths.add(
         path.toLowerCase()
       );
 
@@ -2061,6 +2196,8 @@ btnProcess.addEventListener("click",async() => {
    ===================================================== */
 
 folderInput.addEventListener("input",updatePathPreview);
+
+subFolderInput.addEventListener("input",updatePathPreview);
 
 useDate.addEventListener("change",() => {
 
