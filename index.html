@@ -1105,6 +1105,8 @@ function getErrorMessage(error){
   if(msg.includes("429")) return "Máy chủ đang giới hạn yêu cầu. Hãy thử lại sau.";
   if(msg.includes("500") || msg.includes("502") || msg.includes("503") || msg.includes("504"))
     return "Máy chủ Vercel đang gặp sự cố.";
+  if(msg.includes("already exists"))
+    return "File đã tồn tại trên máy chủ. Hệ thống sẽ thử lại với tên khác.";
   return raw.length > 150 ? raw.slice(0,150) : (raw || "Lỗi không xác định.");
 }
 
@@ -1522,6 +1524,7 @@ async function uploadSingle(entry){
 
       const upload = await loadUploadSDK();
 
+      // Thêm addRandomSuffix: true để tránh lỗi "This blob already exists"
       const result = await withTimeout(
         upload(
           `images/${filename}`,
@@ -1530,6 +1533,7 @@ async function uploadSingle(entry){
             access: "public",
             handleUploadUrl: IMAGE_SERVER + "/api/upload",
             multipart: true,
+            addRandomSuffix: true, // Tự động thêm hậu tố ngẫu nhiên
             onUploadProgress(progress){
               if(!progress || !document.body.contains(itemEl)) return;
               const percent = Math.max(0, Math.min(100, Math.round(progress.percentage || 0)));
