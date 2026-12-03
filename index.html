@@ -308,95 +308,6 @@ h1{
   margin-top:5px;
 }
 
-/* CÀI ĐẶT ĐƯỜNG DẪN */
-
-.path-settings{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  padding:14px 12px;
-  background:rgba(255,255,255,.4);
-  border:1.5px solid rgba(217,56,40,.2);
-  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
-}
-
-.path-settings h3{
-  font-size:13px;
-  color:var(--red);
-  margin-bottom:2px;
-}
-
-.setting-row{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.setting-row label{
-  font-size:12px;
-  color:#444;
-  min-width:80px;
-}
-
-.setting-row label.chk{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  min-width:auto;
-  cursor:pointer;
-}
-
-.setting-row label.chk input[type="checkbox"]{
-  cursor:pointer;
-  width:16px;
-  height:16px;
-  accent-color:var(--red);
-}
-
-.setting-row input[type="text"],
-.setting-row input[type="date"]{
-  flex:1;
-  min-width:0;
-  padding:9px 11px;
-  background:rgba(255,255,255,.85);
-  border:1.5px solid rgba(217,56,40,.3);
-  color:#222;
-  outline:none;
-  font-family:var(--font-body);
-  font-size:12px;
-  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
-}
-
-.setting-row input[type="date"]:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
-
-.setting-row input[type="text"]:focus,
-.setting-row input[type="date"]:focus{
-  border-color:var(--orange);
-  background:#fff;
-  box-shadow:0 0 0 3px rgba(255,94,58,.1);
-}
-
-.path-preview{
-  font-size:11px;
-  color:#555;
-  padding:6px 8px;
-  background:rgba(217,56,40,.06);
-  border-radius:6px;
-  word-break:break-all;
-  line-height:1.5;
-}
-
-.path-preview code{
-  color:var(--red);
-  font-family:monospace;
-  font-size:11px;
-  font-weight:bold;
-}
-
 /* ĐỒNG BỘ TÊN */
 
 .bulk-name-section{
@@ -592,14 +503,6 @@ h1{
   margin-bottom:4px;
 }
 
-.f-path{
-  font-size:10px;
-  color:#777;
-  overflow-wrap:anywhere;
-  margin-bottom:4px;
-  font-family:monospace;
-}
-
 .f-status{
   font-size:12px;
   color:#666;
@@ -665,21 +568,36 @@ h1{
   font-family:var(--font-body);
   font-size:12px;
   outline:none;
-  width:100%;
   min-width:0;
+}
+
+.url-actions{
+  display:flex;
 }
 
 .btn-copy,
 .btn-open{
-  background:var(--red);
   border:none;
   color:#fff;
   padding:0 14px;
   cursor:pointer;
   font-family:var(--font-body);
-  font-size:13px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:.5px;
   transition:.2s;
+  display:flex;
+  align-items:center;
+  gap:5px;
   white-space:nowrap;
+}
+
+.btn-copy{
+  background:linear-gradient(135deg,var(--red),var(--orange));
+}
+
+.btn-copy:hover{
+  filter:brightness(1.1);
 }
 
 .btn-open{
@@ -687,8 +605,9 @@ h1{
   border-left:1px solid rgba(255,255,255,.2);
 }
 
-.btn-copy:hover{background:var(--orange)}
-.btn-open:hover{background:#374151}
+.btn-open:hover{
+  background:#374151;
+}
 
 .remove-btn{
   position:absolute;
@@ -731,11 +650,156 @@ h1{
   transform:translate(-50%,0);
 }
 
+/* MODAL PREVIEW */
+
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(10,10,15,.75);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  z-index:300;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease;
+  padding:20px;
+}
+
+.modal-overlay.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.modal-box{
+  width:min(700px,100%);
+  max-height:90vh;
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 25px 60px rgba(0,0,0,.4);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transform:scale(.95) translateY(10px);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.modal-overlay.show .modal-box{
+  transform:scale(1) translateY(0);
+}
+
+.modal-close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:none;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:22px;
+  line-height:1;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  transition:.2s;
+}
+
+.modal-close:hover{
+  background:var(--red);
+  transform:rotate(90deg);
+}
+
+.modal-media{
+  background:#0d0d12;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:200px;
+  max-height:60vh;
+  overflow:hidden;
+}
+
+.modal-media img,
+.modal-media video{
+  max-width:100%;
+  max-height:60vh;
+  object-fit:contain;
+  display:block;
+}
+
+.modal-url-row{
+  display:flex;
+  gap:8px;
+  padding:14px;
+  background:#f5f6f8;
+  border-top:1px solid #e5e7eb;
+}
+
+.modal-url-row input{
+  flex:1;
+  padding:10px 12px;
+  border:1.5px solid #d1d5db;
+  border-radius:8px;
+  font-family:monospace;
+  font-size:12px;
+  color:#333;
+  outline:none;
+  min-width:0;
+}
+
+.modal-url-row input:focus{
+  border-color:var(--orange);
+}
+
+.modal-url-row button{
+  padding:0 20px;
+  background:linear-gradient(135deg,var(--red),var(--orange));
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-family:var(--font-body);
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+  letter-spacing:.5px;
+  white-space:nowrap;
+}
+
+.modal-url-row button:hover{
+  filter:brightness(1.1);
+  transform:translateY(-1px);
+}
+
+/* FOOTER */
+
+.azerst-footer{
+  margin-top:10px;
+  padding:15px;
+  text-align:center;
+  font-size:11px;
+  color:#888;
+  letter-spacing:.5px;
+  font-family:var(--font-body);
+}
+
+.azerst-footer strong{
+  color:var(--red);
+}
+
 @media(max-width:500px){
   :root{--cut:18px}
   .content-area{padding:20px 15px}
   .btn-copy-all{padding:12px;font-size:14px}
-  .setting-row label{min-width:100%;}
+  .btn-copy,
+  .btn-open{padding:0 10px;font-size:10px;}
 }
 </style>
 </head>
@@ -770,33 +834,6 @@ h1{
 
       <div id="stagingList"></div>
 
-      <!-- CÀI ĐẶT ĐƯỜNG DẪN -->
-      <div class="path-settings">
-        <h3>TUỲ CHỌN ĐƯỜNG DẪN</h3>
-
-        <div class="setting-row">
-          <label for="folderInput">Mục chính:</label>
-          <input type="text" id="folderInput" placeholder="VD: BooyahPass (để trống nếu không cần)" autocomplete="off">
-        </div>
-
-        <div class="setting-row">
-          <label for="subFolderInput">Mục phụ:</label>
-          <input type="text" id="subFolderInput" placeholder="Tùy chọn, có thể dùng / (VD: SU_KIEN)" autocomplete="off">
-        </div>
-
-        <div class="setting-row">
-          <label class="chk">
-            <input type="checkbox" id="useDate">
-            Thêm ngày (YYYYMMDD)
-          </label>
-          <input type="date" id="dateInput">
-        </div>
-
-        <div class="path-preview" id="pathPreview">
-          Đường dẫn: <code>/images/ten-file.png</code>
-        </div>
-      </div>
-
       <!-- ĐỒNG BỘ TÊN -->
       <div class="bulk-name-section">
         <h3>ĐỒNG BỘ TÊN HÀNG LOẠT</h3>
@@ -827,27 +864,37 @@ h1{
   </div>
 </div>
 
+<footer class="azerst-footer">
+  © 2025 <strong>AZERST</strong> — Bản quyền thuộc về AZERST. All rights reserved.
+</footer>
+
+<!-- MODAL PREVIEW -->
+
+<div class="modal-overlay" id="previewModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button">×</button>
+    <div class="modal-media" id="modalMedia"></div>
+    <div class="modal-url-row">
+      <input type="text" id="modalUrlInput" readonly>
+      <button id="modalCopyBtn" type="button">COPY</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script type="module">
 
 /* =====================================================
-   AZERST UPLOAD — FULL FEATURES
+   AZERST UPLOAD — FULL FEATURES + MODAL PREVIEW
    ===================================================== */
 
-/* CẤU HÌNH */
-
 const IMAGE_SERVER = "https://azerst-image-vn.vercel.app";
-
 const MAX_SIZE = 10 * 1024 * 1024 * 1024;
-
 const ALLOWED_EXTS = [
-  /* Ảnh */
   "png","jpg","jpeg","webp","gif","avif",
-  /* Video */
   "mp4","webm","ogv","ogg","mov","avi","mkv","m4v"
 ];
-
 const MAX_CONCURRENT = 5;
 const MAX_RETRIES = 5;
 
@@ -862,12 +909,6 @@ const stagingSection = $("stagingSection");
 const stagingList = $("stagingList");
 const btnProcess = $("btnProcess");
 
-const folderInput = $("folderInput");
-const subFolderInput = $("subFolderInput");
-const useDate = $("useDate");
-const dateInput = $("dateInput");
-const pathPreview = $("pathPreview");
-
 const bulkNameInput = $("bulkNameInput");
 const btnBulkName = $("btnBulkName");
 
@@ -879,6 +920,12 @@ const toast = $("toast");
 
 const globalTrack = $("globalProgressTrack");
 const globalFill = $("globalProgressFill");
+
+const previewModal = $("previewModal");
+const modalMedia = $("modalMedia");
+const modalUrlInput = $("modalUrlInput");
+const modalClose = $("modalClose");
+const modalCopyBtn = $("modalCopyBtn");
 
 /* STATE */
 
@@ -892,6 +939,7 @@ let processing = false;
 let uploadFunction = null;
 let sdkLoading = null;
 let toastTimer = null;
+let modalCurrentUrl = "";
 
 /* =====================================================
    TẢI THƯ VIỆN VERCEL BLOB
@@ -899,13 +947,8 @@ let toastTimer = null;
 
 async function loadUploadSDK(){
 
-  if(uploadFunction){
-    return uploadFunction;
-  }
-
-  if(sdkLoading){
-    return sdkLoading;
-  }
+  if(uploadFunction) return uploadFunction;
+  if(sdkLoading) return sdkLoading;
 
   sdkLoading = (async() => {
 
@@ -928,7 +971,6 @@ async function loadUploadSDK(){
     }catch(error){
 
       console.error("SDK ERROR:",error);
-
       sdkLoading = null;
 
       throw new Error(
@@ -943,79 +985,14 @@ async function loadUploadSDK(){
 }
 
 /* =====================================================
-   ĐƯỜNG DẪN & TIỆN ÍCH
+   TIỆN ÍCH
    ===================================================== */
 
-function cleanFolder(value){
+function imageURL(filename){
 
-  if(!value) return "";
-
-  return value.trim()
-    .split("/")
-    .map(seg => seg.trim()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g,"")
-      .replace(/đ/g,"d")
-      .replace(/Đ/g,"D")
-      .replace(/\s+/g,"_")
-      .replace(/[^A-Za-z0-9_-]/g,"")
-      .replace(/_+/g,"_")
-      .replace(/-+/g,"-")
-      .replace(/^[-_]+|[-_]+$/g,"")
-    )
-    .filter(Boolean)
-    .join("/");
-
-}
-
-function formatDateValue(value){
-
-  if(!value){
-
-    const now = new Date();
-
-    return (
-      now.getFullYear() +
-      String(now.getMonth() + 1).padStart(2,"0") +
-      String(now.getDate()).padStart(2,"0")
-    );
-
-  }
-
-  return value.replace(/-/g,"");
-
-}
-
-function buildPath(filename){
-
-  const parts = [];
-
-  const main = cleanFolder(folderInput.value);
-
-  if(main) parts.push(main);
-
-  const sub = cleanFolder(subFolderInput.value);
-
-  if(sub) parts.push(sub);
-
-  if(useDate.checked) parts.push(formatDateValue(dateInput.value));
-
-  parts.push(filename);
-
-  return parts.join("/")
-    .replace(/\/+/g,"/")
-    .replace(/^\/|\/$/g,"");
-
-}
-
-function imageURL(filePath){
-
-  const segments = String(filePath)
-    .split("/")
-    .filter(Boolean)
-    .map(segment => encodeURIComponent(segment));
-
-  return IMAGE_SERVER + "/images/" + segments.join("/");
+  return IMAGE_SERVER +
+    "/images/" +
+    encodeURIComponent(filename);
 
 }
 
@@ -1214,7 +1191,6 @@ async function copyText(text){
     const textarea = document.createElement("textarea");
 
     textarea.value = text;
-
     textarea.style.position = "fixed";
     textarea.style.left = "-9999px";
 
@@ -1223,8 +1199,7 @@ async function copyText(text){
     textarea.focus();
     textarea.select();
 
-    const success =
-      document.execCommand("copy");
+    const success = document.execCommand("copy");
 
     textarea.remove();
 
@@ -1241,7 +1216,7 @@ async function copyText(text){
 }
 
 /* =====================================================
-   MEDIA PREVIEW
+   MEDIA PREVIEW HELPER
    ===================================================== */
 
 function makeMediaElement(file, src, className){
@@ -1303,7 +1278,7 @@ function makeMediaElement(file, src, className){
    TẠO ITEM KẾT QUẢ
    ===================================================== */
 
-function createItem(file,filename,path){
+function createItem(file,filename){
 
   const id = ++idCounter;
 
@@ -1332,11 +1307,6 @@ function createItem(file,filename,path){
   name.className = "f-name";
   name.title = filename;
   name.textContent = filename;
-
-  const pathEl = document.createElement("div");
-
-  pathEl.className = "f-path";
-  pathEl.textContent = "/" + path;
 
   const status = document.createElement("div");
 
@@ -1368,9 +1338,11 @@ function createItem(file,filename,path){
   retry.type = "button";
   retry.textContent = "Thử lại";
 
-  info.append(name,pathEl,status,track,retry);
+  info.append(name,status,track,retry);
 
   top.append(thumb,info);
+
+  /* URL BOX */
 
   const urlBox = document.createElement("div");
 
@@ -1387,21 +1359,29 @@ function createItem(file,filename,path){
   urlInput.id = `url-${id}`;
   urlInput.readOnly = true;
 
+  const urlActions = document.createElement("div");
+
+  urlActions.className = "url-actions";
+
   const copyButton = document.createElement("button");
 
   copyButton.className = "btn-copy";
   copyButton.dataset.copy = id;
   copyButton.type = "button";
-  copyButton.textContent = "COPY";
+  copyButton.innerHTML =
+    `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> COPY`;
 
   const openButton = document.createElement("button");
 
   openButton.className = "btn-open";
   openButton.dataset.open = id;
   openButton.type = "button";
-  openButton.textContent = "MỞ";
+  openButton.innerHTML =
+    `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> MỞ`;
 
-  urlGroup.append(urlInput,copyButton,openButton);
+  urlActions.append(copyButton, openButton);
+
+  urlGroup.append(urlInput, urlActions);
 
   urlBox.appendChild(urlGroup);
 
@@ -1415,33 +1395,6 @@ function createItem(file,filename,path){
   div.append(top,urlBox,removeButton);
 
   return {div,id};
-
-}
-
-/* =====================================================
-   PREVIEW ĐƯỜNG DẪN
-   ===================================================== */
-
-function updatePathPreview(){
-
-  const parts = [];
-
-  const main = cleanFolder(folderInput.value);
-  if(main) parts.push(main);
-
-  const sub = cleanFolder(subFolderInput.value);
-  if(sub) parts.push(sub);
-
-  if(useDate.checked){
-    parts.push(formatDateValue(dateInput.value));
-  }
-
-  parts.push("ten-file.png");
-
-  pathPreview.innerHTML =
-    "Đường dẫn: <code>/images/" +
-    parts.map(s => s.replace(/[<>&]/g,"")).join("/") +
-    "</code>";
 
 }
 
@@ -1578,9 +1531,7 @@ btnBulkName.addEventListener("click",() => {
 
   });
 
-  const inputs = stagingList.querySelectorAll(".stage-name-input");
-
-  inputs.forEach((inputEl,i) => {
+  stagingList.querySelectorAll(".stage-name-input").forEach((inputEl,i) => {
 
     if(stagedFiles[i]){
       inputEl.value = stagedFiles[i].name;
@@ -1772,17 +1723,12 @@ function setStatus(id,message,type=""){
 }
 
 /* =====================================================
-   UPLOAD MỘT FILE (GIỮ NGUYÊN LOGIC GỐC)
+   UPLOAD MỘT FILE
    ===================================================== */
 
 async function uploadSingle(entry){
 
-  const {
-    id,
-    file,
-    filename,
-    path
-  } = entry;
+  const { id, file, filename } = entry;
 
   const itemEl = filesList.querySelector(
     `.file-item[data-id="${id}"]`
@@ -1845,7 +1791,7 @@ async function uploadSingle(entry){
       const upload = await loadUploadSDK();
 
       const result = await upload(
-        `images/${path}`,
+        `images/${filename}`,
         file,
         {
           access:"public",
@@ -1892,7 +1838,7 @@ async function uploadSingle(entry){
 
       }
 
-      const finalURL = imageURL(path);
+      const finalURL = imageURL(filename);
 
       entry.url = finalURL;
       entry.status = "success";
@@ -1921,7 +1867,7 @@ async function uploadSingle(entry){
     }catch(error){
 
       console.error(
-        `UPLOAD ERROR ${path} - ${attempt}:`,
+        `UPLOAD ERROR ${filename} - ${attempt}:`,
         error
       );
 
@@ -2066,10 +2012,10 @@ btnProcess.addEventListener("click",async() => {
 
   try{
 
-    const existingPaths = new Set(
+    const existingNames = new Set(
 
       uploads.map(item =>
-        item.path.toLowerCase()
+        item.filename.toLowerCase()
       )
 
     );
@@ -2092,31 +2038,26 @@ btnProcess.addEventListener("click",async() => {
 
       let filename = `${baseName}.${ext}`;
 
-      let path = buildPath(filename);
-
       let suffix = 2;
 
       while(
-        existingPaths.has(path.toLowerCase())
+        existingNames.has(filename.toLowerCase())
       ){
 
         filename =
           `${baseName}_${suffix}.${ext}`;
 
-        path = buildPath(filename);
-
         suffix++;
 
       }
 
-      existingPaths.add(
-        path.toLowerCase()
+      existingNames.add(
+        filename.toLowerCase()
       );
 
       const {div,id} = createItem(
         item.file,
-        filename,
-        path
+        filename
       );
 
       filesList.appendChild(div);
@@ -2130,7 +2071,6 @@ btnProcess.addEventListener("click",async() => {
           id,
           file:item.file,
           filename,
-          path,
           url:null,
           status:"updating"
 
@@ -2152,7 +2092,6 @@ btnProcess.addEventListener("click",async() => {
           id,
           file:item.file,
           filename,
-          path,
           url:null,
           status:"pending"
 
@@ -2210,38 +2149,6 @@ btnProcess.addEventListener("click",async() => {
 });
 
 /* =====================================================
-   SỰ KIỆN ĐƯỜNG DẪN
-   ===================================================== */
-
-folderInput.addEventListener("input",updatePathPreview);
-subFolderInput.addEventListener("input",updatePathPreview);
-
-useDate.addEventListener("change",() => {
-
-  dateInput.disabled = !useDate.checked;
-
-  updatePathPreview();
-
-});
-
-dateInput.addEventListener("change",updatePathPreview);
-
-(function initDate(){
-
-  const now = new Date();
-
-  dateInput.value =
-    now.getFullYear() + "-" +
-    String(now.getMonth() + 1).padStart(2,"0") + "-" +
-    String(now.getDate()).padStart(2,"0");
-
-  dateInput.disabled = true;
-
-  updatePathPreview();
-
-})();
-
-/* =====================================================
    CHỌN FILE & KÉO THẢ
    ===================================================== */
 
@@ -2276,6 +2183,93 @@ dropZone.addEventListener("drop",event => {
     handleFiles(event.dataTransfer.files);
 
   }
+
+});
+
+/* =====================================================
+   MODAL PREVIEW
+   ===================================================== */
+
+function openPreviewModal(entry){
+
+  modalCurrentUrl = entry.url;
+
+  modalMedia.innerHTML = "";
+
+  if(isVideoFile(entry.file)){
+
+    const video = document.createElement("video");
+
+    video.src = entry.url;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+
+    modalMedia.appendChild(video);
+
+  }else{
+
+    const img = document.createElement("img");
+
+    img.src = entry.url;
+    img.alt = entry.filename;
+
+    modalMedia.appendChild(img);
+
+  }
+
+  modalUrlInput.value = entry.url;
+
+  previewModal.classList.add("show");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+function closePreviewModal(){
+
+  previewModal.classList.remove("show");
+
+  modalMedia.innerHTML = "";
+
+  modalCurrentUrl = "";
+
+  document.body.style.overflow = "";
+
+}
+
+modalClose.addEventListener("click", closePreviewModal);
+
+previewModal.addEventListener("click", event => {
+
+  if(event.target === previewModal){
+    closePreviewModal();
+  }
+
+});
+
+document.addEventListener("keydown", event => {
+
+  if(
+    event.key === "Escape" &&
+    previewModal.classList.contains("show")
+  ){
+    closePreviewModal();
+  }
+
+});
+
+modalCopyBtn.addEventListener("click", async () => {
+
+  if(!modalCurrentUrl) return;
+
+  const ok = await copyText(modalCurrentUrl);
+
+  showToast(
+    ok
+      ? "Đã sao chép link!"
+      : "Không thể sao chép!"
+  );
 
 });
 
@@ -2317,11 +2311,15 @@ filesList.addEventListener("click",async event => {
           : "Không thể sao chép link!"
       );
 
+    }else{
+
+      showToast("Chưa có link để sao chép!");
+
     }
 
   }
 
-  /* MỞ LINK */
+  /* MỞ MODAL PREVIEW */
 
   if(openBtn){
 
@@ -2333,11 +2331,11 @@ filesList.addEventListener("click",async event => {
 
     if(entry?.url){
 
-      window.open(entry.url, "_blank", "noopener");
+      openPreviewModal(entry);
 
     }else{
 
-      showToast("Chưa có link để mở!");
+      showToast("Chưa có link để xem!");
 
     }
 
