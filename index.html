@@ -64,7 +64,7 @@ body{
   position:fixed;
   inset:0;
   z-index:-1;
-  pointer-events:none !important; /* Quan trọng: Không chặn click */
+  pointer-events:none !important;
   background:
     radial-gradient(ellipse at 20% 30%,rgba(255,94,58,.15) 0%,transparent 50%),
     radial-gradient(ellipse at 80% 70%,rgba(217,56,40,.15) 0%,transparent 50%);
@@ -90,7 +90,7 @@ body{
   );
   animation:rise .8s cubic-bezier(.2,.8,.2,1) both;
   margin-bottom:20px;
-  pointer-events:none; /* FIX: Wrapper không chặn click */
+  pointer-events:none;
 }
 
 .glass-inner{
@@ -104,7 +104,7 @@ body{
   -webkit-backdrop-filter:blur(30px) saturate(180%);
   z-index:0;
   border:2px solid var(--glass-border);
-  pointer-events:none !important; /* FIX: Nền kính không chặn click */
+  pointer-events:none !important;
 }
 
 .glass-inner::after{
@@ -114,7 +114,7 @@ body{
   background:linear-gradient(115deg,transparent 0%,transparent 25%,rgba(255,255,255,.4) 42%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.4) 58%,transparent 75%,transparent 100%);
   animation:sheen 8s ease-in-out infinite;
   opacity:.6;
-  pointer-events:none !important; /* FIX: Ánh sáng không chặn click */
+  pointer-events:none !important;
 }
 
 @keyframes sheen{
@@ -134,7 +134,7 @@ body{
   display:flex;
   flex-direction:column;
   gap:20px;
-  pointer-events:auto; /* FIX: Bật click cho nội dung */
+  pointer-events:auto;
 }
 
 .header{text-align:center}
@@ -580,7 +580,7 @@ h1{
 
 .url-actions{
   display:flex;
-  gap:4px; /* Khoảng cách nhỏ giữa 2 nút */
+  gap:4px;
   padding:4px;
 }
 
@@ -601,7 +601,7 @@ h1{
   align-items:center;
   justify-content:center;
   white-space:nowrap;
-  clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px); /* Vát góc nhẹ */
+  clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
 }
 
 .btn-copy:hover,
@@ -687,7 +687,7 @@ h1{
   flex-direction:column;
   transform:scale(.95) translateY(10px);
   transition:transform .35s cubic-bezier(.2,.8,.2,1);
-  filter:drop-shadow(0 25px 50px rgba(0,0,0,.5)); /* Đổ bóng cho khối vát góc */
+  filter:drop-shadow(0 25px 50px rgba(0,0,0,.5));
 }
 
 .modal-overlay.show .modal-box{
@@ -696,7 +696,7 @@ h1{
 
 .modal-inner{
   background:#fff;
-  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px); /* Vát góc modal */
+  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
   display:flex;
   flex-direction:column;
   overflow:hidden;
@@ -896,13 +896,14 @@ h1{
    ===================================================== */
 
 const IMAGE_SERVER = "https://azerst-image-vn.vercel.app";
-const MAX_SIZE = 10 * 1024 * 1024 * 1024;
+const MAX_SIZE = 10 * 1024 * 1024 * 1024; // 10GB
 const ALLOWED_EXTS = [
   "png","jpg","jpeg","webp","gif","avif",
   "mp4","webm","ogv","ogg","mov","avi","mkv","m4v"
 ];
 const MAX_CONCURRENT = 5;
 const MAX_RETRIES = 5;
+const UPLOAD_TIMEOUT = 60000; // 60 giây
 
 const $ = id => document.getElementById(id);
 
@@ -1030,20 +1031,19 @@ function getErrorMessage(error){
   const msg = raw.toLowerCase();
   
   if(msg.includes("blob already exists"))
-    return "File đã tồn tại. Đã tự động ghi đè."; // Sẽ không xảy ra nhờ allowOverwrite
-
+    return "File đã tồn tại trên máy chủ. Hệ thống đã tự động ghi đè.";
   if(msg.includes("failed to retrieve the client token") || msg.includes("client token"))
-    return "API không cấp được token upload. Kiểm tra backend Vercel.";
+    return "Không lấy được token upload. Vui lòng kiểm tra cấu hình biến môi trường BLOB_READ_WRITE_TOKEN trên Vercel.";
   if(msg.includes("failed to fetch") || msg.includes("networkerror") || msg.includes("network error") || msg.includes("load failed"))
-    return "Không kết nối được máy chủ. Kiểm tra mạng, CORS và API.";
-  if(msg.includes("timeout")) return "Máy chủ phản hồi quá chậm.";
-  if(msg.includes("unauthorized") || msg.includes("401")) return "API từ chối xác thực. Kiểm tra token.";
+    return "Không kết nối được máy chủ. Kiểm tra mạng, CORS hoặc API /api/upload.";
+  if(msg.includes("timeout")) return "Máy chủ phản hồi quá chậm hoặc kết nối bị treo. Vui lòng thử lại.";
+  if(msg.includes("unauthorized") || msg.includes("401")) return "API từ chối xác thực. Token không hợp lệ.";
   if(msg.includes("forbidden") || msg.includes("403")) return "Không có quyền upload lên Blob.";
   if(msg.includes("not found") || msg.includes("404")) return "Không tìm thấy API upload /api/upload.";
-  if(msg.includes("413") || msg.includes("too large")) return "File vượt quá giới hạn máy chủ.";
-  if(msg.includes("429")) return "Máy chủ đang giới hạn yêu cầu. Hãy thử lại sau.";
+  if(msg.includes("413") || msg.includes("too large")) return "File vượt quá giới hạn cho phép của máy chủ.";
+  if(msg.includes("429")) return "Máy chủ đang giới hạn yêu cầu. Hãy thử lại sau ít phút.";
   if(msg.includes("500") || msg.includes("502") || msg.includes("503") || msg.includes("504"))
-    return "Máy chủ Vercel đang gặp sự cố.";
+    return "Máy chủ Vercel đang gặp sự cố. Vui lòng thử lại sau.";
   return raw.length > 150 ? raw.slice(0,150) : (raw || "Lỗi không xác định.");
 }
 
@@ -1374,7 +1374,7 @@ function setStatus(id,message,type=""){
 }
 
 /* =====================================================
-   UPLOAD MỘT FILE
+   UPLOAD MỘT FILE (FIX LỖI KẾT NỐI & TIMEOUT)
    ===================================================== */
 
 async function uploadSingle(entry){
@@ -1413,21 +1413,28 @@ async function uploadSingle(entry){
       return;
     }
 
+    // Tạo AbortController để giới hạn thời gian chờ
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), UPLOAD_TIMEOUT);
+
     try{
       setStatus(id, `Đang tải máy chủ (${attempt}/${MAX_RETRIES})...`);
 
       const upload = await loadUploadSDK();
 
-      // FIX LỖI TẢI ẢNH: Thêm allowOverwrite và addRandomSuffix
+      // Tự động bật multipart cho file lớn (>4MB) để tránh lỗi giao thức
+      const isLargeFile = file.size > 4 * 1024 * 1024;
+
       const result = await upload(
         `images/${filename}`,
         file,
         {
           access: "public",
           handleUploadUrl: IMAGE_SERVER + "/api/upload",
-          multipart: true,
-          allowOverwrite: true,     // FIX LỖI FILE ĐÃ TỒN TẠI
-          addRandomSuffix: false,   // GIỮ NGUYÊN TÊN FILE
+          multipart: isLargeFile, // Chỉ bật khi thực sự cần thiết
+          allowOverwrite: true,
+          addRandomSuffix: false,
+          signal: controller.signal, // Gắn tín hiệu hủy
           onUploadProgress(progress){
             if(!progress || !document.body.contains(itemEl)) return;
             const percent = Math.max(0, Math.min(100, Math.round(progress.percentage || 0)));
@@ -1436,6 +1443,8 @@ async function uploadSingle(entry){
           }
         }
       );
+
+      clearTimeout(timeoutId); // Hủy timeout nếu thành công
 
       if(!result || !result.url){
         throw new Error("Máy chủ không trả về kết quả upload hợp lệ.");
@@ -1458,13 +1467,22 @@ async function uploadSingle(entry){
       return;
 
     }catch(error){
+      clearTimeout(timeoutId); // Luôn xóa timeout trong catch
+      
       console.error(`UPLOAD ERROR ${filename} - ${attempt}:`, error);
-      const message = getErrorMessage(error);
+      
+      // Xử lý lỗi AbortError (do timeout)
+      let message = "";
+      if (error.name === 'AbortError') {
+        message = "Quá thời gian kết nối (60s). Vui lòng kiểm tra mạng và thử lại.";
+      } else {
+        message = getErrorMessage(error);
+      }
 
       if(attempt < MAX_RETRIES){
         setStatus(id, `Kết nối thất bại. Đang thử lại (${attempt}/${MAX_RETRIES})...`);
         fillEl.style.background = "#ffaa00";
-        await delay(Math.min(attempt * 1500,6000));
+        await delay(Math.min(attempt * 1500, 6000));
         if(!document.body.contains(itemEl)){
           entry.status = "removed";
           return;
@@ -1618,7 +1636,7 @@ dropZone.addEventListener("drop",event => {
 function openPreviewModal(entry){
   modalCurrentUrl = entry.url;
   modalMedia.innerHTML = "";
-  modalUrlText.textContent = entry.url; // Link ở trên
+  modalUrlText.textContent = entry.url;
 
   if(isVideoFile(entry.file)){
     const video = document.createElement("video");
@@ -1647,12 +1665,10 @@ function closePreviewModal(){
 
 modalCloseBtn.addEventListener("click", closePreviewModal);
 
-// Bấm ra ngoài để đóng
 previewModal.addEventListener("click", event => {
   if(event.target === previewModal) closePreviewModal();
 });
 
-// Bấm ESC để đóng
 document.addEventListener("keydown", event => {
   if(event.key === "Escape" && previewModal.classList.contains("show")){
     closePreviewModal();
