@@ -59,7 +59,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 
-/* FIX LỖI CLICK BỊ CHẶN BỞI LỚP NỀN */
+/* FIX LỖI CLICK */
 .glow{
   position:fixed;
   inset:0;
@@ -580,8 +580,8 @@ h1{
 
 .url-actions{
   display:flex;
-  gap:4px;
-  padding:4px;
+  gap:6px; /* Khoảng cách nhỏ giữa 2 nút */
+  padding:6px;
 }
 
 .btn-copy,
@@ -601,7 +601,7 @@ h1{
   align-items:center;
   justify-content:center;
   white-space:nowrap;
-  clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+  clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px); /* Vát góc nhẹ */
 }
 
 .btn-copy:hover,
@@ -696,7 +696,7 @@ h1{
 
 .modal-inner{
   background:#fff;
-  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
+  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px); /* Vát góc modal */
   display:flex;
   flex-direction:column;
   overflow:hidden;
@@ -797,8 +797,8 @@ h1{
     height:30px;
   }
   .url-actions{
-    gap:3px;
-    padding:3px;
+    gap:4px;
+    padding:4px;
   }
   .modal-inner{
     clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
@@ -896,14 +896,13 @@ h1{
    ===================================================== */
 
 const IMAGE_SERVER = "https://azerst-image-vn.vercel.app";
-const MAX_SIZE = 10 * 1024 * 1024 * 1024; // 10GB
+const MAX_SIZE = 10 * 1024 * 1024 * 1024;
 const ALLOWED_EXTS = [
   "png","jpg","jpeg","webp","gif","avif",
   "mp4","webm","ogv","ogg","mov","avi","mkv","m4v"
 ];
 const MAX_CONCURRENT = 5;
 const MAX_RETRIES = 5;
-const UPLOAD_TIMEOUT = 60000; // 60 giây
 
 const $ = id => document.getElementById(id);
 
@@ -1033,10 +1032,10 @@ function getErrorMessage(error){
   if(msg.includes("blob already exists"))
     return "File đã tồn tại trên máy chủ. Hệ thống đã tự động ghi đè.";
   if(msg.includes("failed to retrieve the client token") || msg.includes("client token"))
-    return "Không lấy được token upload. Vui lòng kiểm tra cấu hình biến môi trường BLOB_READ_WRITE_TOKEN trên Vercel.";
+    return "Không lấy được token upload. Vui lòng kiểm tra biến môi trường BLOB_READ_WRITE_TOKEN.";
   if(msg.includes("failed to fetch") || msg.includes("networkerror") || msg.includes("network error") || msg.includes("load failed"))
     return "Không kết nối được máy chủ. Kiểm tra mạng, CORS hoặc API /api/upload.";
-  if(msg.includes("timeout")) return "Máy chủ phản hồi quá chậm hoặc kết nối bị treo. Vui lòng thử lại.";
+  if(msg.includes("timeout")) return "Máy chủ phản hồi quá chậm hoặc kết nối bị treo.";
   if(msg.includes("unauthorized") || msg.includes("401")) return "API từ chối xác thực. Token không hợp lệ.";
   if(msg.includes("forbidden") || msg.includes("403")) return "Không có quyền upload lên Blob.";
   if(msg.includes("not found") || msg.includes("404")) return "Không tìm thấy API upload /api/upload.";
@@ -1374,7 +1373,7 @@ function setStatus(id,message,type=""){
 }
 
 /* =====================================================
-   UPLOAD MỘT FILE (FIX LỖI KẾT NỐI & TIMEOUT)
+   UPLOAD MỘT FILE (LOGIC GỐC - KHÔNG LỖI)
    ===================================================== */
 
 async function uploadSingle(entry){
@@ -1413,28 +1412,19 @@ async function uploadSingle(entry){
       return;
     }
 
-    // Tạo AbortController để giới hạn thời gian chờ
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), UPLOAD_TIMEOUT);
-
     try{
       setStatus(id, `Đang tải máy chủ (${attempt}/${MAX_RETRIES})...`);
 
       const upload = await loadUploadSDK();
 
-      // Tự động bật multipart cho file lớn (>4MB) để tránh lỗi giao thức
-      const isLargeFile = file.size > 4 * 1024 * 1024;
-
+      // GIỮ NGUYÊN 100% LOGIC UPLOAD GỐC - KHÔNG THÊM BẤT KỲ THAM SỐ NÀO GÂY LỖI
       const result = await upload(
         `images/${filename}`,
         file,
         {
           access: "public",
           handleUploadUrl: IMAGE_SERVER + "/api/upload",
-          multipart: isLargeFile, // Chỉ bật khi thực sự cần thiết
-          allowOverwrite: true,
-          addRandomSuffix: false,
-          signal: controller.signal, // Gắn tín hiệu hủy
+          multipart: true,
           onUploadProgress(progress){
             if(!progress || !document.body.contains(itemEl)) return;
             const percent = Math.max(0, Math.min(100, Math.round(progress.percentage || 0)));
@@ -1443,8 +1433,6 @@ async function uploadSingle(entry){
           }
         }
       );
-
-      clearTimeout(timeoutId); // Hủy timeout nếu thành công
 
       if(!result || !result.url){
         throw new Error("Máy chủ không trả về kết quả upload hợp lệ.");
@@ -1467,22 +1455,13 @@ async function uploadSingle(entry){
       return;
 
     }catch(error){
-      clearTimeout(timeoutId); // Luôn xóa timeout trong catch
-      
       console.error(`UPLOAD ERROR ${filename} - ${attempt}:`, error);
-      
-      // Xử lý lỗi AbortError (do timeout)
-      let message = "";
-      if (error.name === 'AbortError') {
-        message = "Quá thời gian kết nối (60s). Vui lòng kiểm tra mạng và thử lại.";
-      } else {
-        message = getErrorMessage(error);
-      }
+      const message = getErrorMessage(error);
 
       if(attempt < MAX_RETRIES){
         setStatus(id, `Kết nối thất bại. Đang thử lại (${attempt}/${MAX_RETRIES})...`);
         fillEl.style.background = "#ffaa00";
-        await delay(Math.min(attempt * 1500, 6000));
+        await delay(Math.min(attempt * 1500,6000));
         if(!document.body.contains(itemEl)){
           entry.status = "removed";
           return;
