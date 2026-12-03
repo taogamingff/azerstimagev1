@@ -57,6 +57,11 @@ body{
   align-items:center;
   padding:40px 15px;
   -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button, input, label, .upload-zone, .modal-text-btn{
+  touch-action:manipulation;
 }
 
 .glow{
@@ -112,6 +117,7 @@ body{
   background:linear-gradient(115deg,transparent 0%,transparent 25%,rgba(255,255,255,.4) 42%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.4) 58%,transparent 75%,transparent 100%);
   animation:sheen 8s ease-in-out infinite;
   opacity:.6;
+  pointer-events:none;
 }
 
 @keyframes sheen{
@@ -180,7 +186,7 @@ h1{
   border:2px solid rgba(255,94,58,.4);
   box-shadow:inset 0 0 25px rgba(255,94,58,.1),0 8px 32px rgba(217,56,40,.1);
   cursor:pointer;
-  transition:all .4s ease;
+  transition:background .3s ease, border-color .3s ease, box-shadow .3s ease;
   position:relative;
 }
 
@@ -188,7 +194,6 @@ h1{
   background:rgba(255,255,255,.3);
   border-color:var(--orange);
   box-shadow:inset 0 0 35px rgba(255,94,58,.25),0 12px 40px rgba(217,56,40,.2);
-  transform:translateY(-3px) scale(1.01);
 }
 
 .upload-zone h3{
@@ -365,7 +370,7 @@ h1{
   font-size:12px;
   cursor:pointer;
   clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
-  transition:.2s;
+  transition:background .2s;
   white-space:nowrap;
 }
 
@@ -414,7 +419,7 @@ h1{
   font-size:15px;
   letter-spacing:1px;
   cursor:pointer;
-  transition:.3s;
+  transition:filter .3s, transform .3s;
   box-shadow:0 6px 15px rgba(217,56,40,.3);
 }
 
@@ -445,7 +450,7 @@ h1{
   border:1.5px solid rgba(255,255,255,.9);
   clip-path:polygon(0 0,calc(100% - var(--item-cut)) 0,100% var(--item-cut),100% 100%,var(--item-cut) 100%,0 calc(100% - var(--item-cut)));
   position:relative;
-  transition:.3s;
+  transition:background .3s;
   animation:slideIn .3s ease;
 }
 
@@ -551,73 +556,60 @@ h1{
 
 .url-box{display:none;width:100%}
 
+/* URL GROUP — input + 2 nút đều vát góc, có khoảng nhỏ giữa */
 .url-group{
   display:flex;
-  background:rgba(255,255,255,.7);
-  border:1.5px solid rgba(217,56,40,.3);
-  clip-path:polygon(var(--item-cut) 0,100% 0,100% calc(100% - var(--item-cut)),calc(100% - var(--item-cut)) 100%,0 100%,0 var(--item-cut));
-  overflow:hidden;
+  gap:6px;
+  align-items:stretch;
+  width:100%;
 }
 
 .f-url{
   flex:1;
   padding:10px 12px;
-  background:transparent;
-  border:none;
+  background:rgba(255,255,255,.85);
+  border:1.5px solid rgba(217,56,40,.3);
   color:var(--red);
   font-family:var(--font-body);
   font-size:12px;
   outline:none;
   min-width:0;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
 }
 
 .url-actions{
   display:flex;
+  gap:6px;
+  flex-shrink:0;
 }
 
 .btn-copy,
 .btn-open{
   border:none;
+  background:linear-gradient(135deg,var(--red),var(--orange));
   color:#fff;
-  padding:0 16px;
+  padding:0 14px;
   cursor:pointer;
   font-family:var(--font-body);
   font-size:11px;
   font-weight:bold;
   letter-spacing:.8px;
-  transition:all .25s ease;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+  transition:filter .2s;
   display:flex;
   align-items:center;
-  gap:6px;
+  justify-content:center;
   white-space:nowrap;
-  position:relative;
 }
 
-.btn-copy{
-  background:linear-gradient(135deg,var(--red),var(--orange));
-}
-
-.btn-copy:hover{
-  background:linear-gradient(135deg,var(--orange),var(--red));
-  box-shadow:inset 0 0 20px rgba(255,255,255,.25);
-}
-
-.btn-copy:active{
-  transform:scale(.97);
-}
-
-.btn-open{
-  background:linear-gradient(135deg,#0ea5e9,#06b6d4);
-  border-left:1px solid rgba(255,255,255,.25);
-}
-
+.btn-copy:hover,
 .btn-open:hover{
-  background:linear-gradient(135deg,#06b6d4,#0891b2);
-  box-shadow:inset 0 0 20px rgba(255,255,255,.3);
+  filter:brightness(1.15);
 }
 
+.btn-copy:active,
 .btn-open:active{
-  transform:scale(.97);
+  filter:brightness(.9);
 }
 
 .remove-btn{
@@ -628,9 +620,10 @@ h1{
   border:none;
   color:#888;
   cursor:pointer;
-  transition:.2s;
+  transition:color .2s;
   font-size:18px;
   line-height:1;
+  padding:2px 6px;
 }
 
 .remove-btn:hover{color:var(--red)}
@@ -649,7 +642,7 @@ h1{
   box-shadow:0 10px 30px rgba(0,0,0,.3);
   opacity:0;
   pointer-events:none;
-  transition:.3s cubic-bezier(.175,.885,.32,1.275);
+  transition:opacity .3s ease, transform .3s cubic-bezier(.175,.885,.32,1.275);
   z-index:400;
   width:max-content;
   max-width:90%;
@@ -662,7 +655,8 @@ h1{
 }
 
 /* ============================================
-   MODAL PREVIEW — VÁT GÓC, NÚT X TÁCH BIỆT
+   MODAL PREVIEW — vát góc, link trên / ảnh giữa / nút chữ dưới
+   Fix: visibility + pointer-events để không chặn click khi ẩn
    ============================================ */
 
 .modal-overlay{
@@ -676,14 +670,17 @@ h1{
   align-items:center;
   justify-content:center;
   opacity:0;
+  visibility:hidden;
   pointer-events:none;
-  transition:opacity .3s ease;
+  transition:opacity .3s ease, visibility 0s linear .3s;
   padding:20px;
 }
 
 .modal-overlay.show{
   opacity:1;
+  visibility:visible;
   pointer-events:auto;
+  transition:opacity .3s ease, visibility 0s linear 0s;
 }
 
 .modal-wrap{
@@ -691,48 +688,11 @@ h1{
   max-height:calc(100vh - 40px);
   display:flex;
   flex-direction:column;
-  gap:14px;
-  pointer-events:none;
+  pointer-events:none; /* click padding → xuyên xuống overlay để đóng */
 }
 
-/* Nút X — nằm phía trên, tách biệt khỏi ảnh */
-.modal-close{
-  pointer-events:auto;
-  align-self:flex-end;
-  flex-shrink:0;
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  background:rgba(255,255,255,.12);
-  border:1.5px solid rgba(255,255,255,.4);
-  color:#fff;
-  font-size:22px;
-  line-height:1;
-  cursor:pointer;
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  transition:all .3s ease;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-family:var(--font-body);
-  box-shadow:0 4px 20px rgba(0,0,0,.3);
-}
-
-.modal-close:hover{
-  background:var(--red);
-  border-color:var(--red);
-  transform:rotate(90deg) scale(1.08);
-  box-shadow:0 6px 25px rgba(217,56,40,.5);
-}
-
-.modal-close:active{
-  transform:rotate(90deg) scale(.95);
-}
-
-/* Modal box với vát góc + shadow bên ngoài */
 .modal-box{
-  pointer-events:auto;
+  pointer-events:auto; /* click bên trong box thì không đóng */
   flex:1;
   min-height:0;
   filter:drop-shadow(0 25px 60px rgba(0,0,0,.55));
@@ -761,9 +721,26 @@ h1{
   flex:1;
 }
 
+/* Link trên cùng — chỉ chữ đỏ, không khung */
+.modal-link{
+  flex-shrink:0;
+  padding:14px 20px;
+  border:none;
+  background:#fff;
+  color:var(--red);
+  font-family:var(--font-body);
+  font-size:12px;
+  outline:none;
+  width:100%;
+  text-align:center;
+  border-bottom:1px solid #f0f0f0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
 .modal-media{
   flex:1;
-  min-height:200px;
+  min-height:220px;
   background:
     linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%),
     linear-gradient(-45deg, rgba(255,255,255,.03) 25%, transparent 25%),
@@ -787,59 +764,31 @@ h1{
   display:block;
 }
 
-.modal-url-row{
+/* Hàng nút dưới — chỉ chữ, không khung */
+.modal-actions{
   display:flex;
-  gap:8px;
-  padding:14px;
-  background:#f5f6f8;
-  border-top:1px solid #e5e7eb;
+  justify-content:center;
+  gap:40px;
+  padding:16px;
+  background:#fff;
+  border-top:1px solid #f0f0f0;
   flex-shrink:0;
 }
 
-.modal-url-row input{
-  flex:1;
-  padding:10px 14px;
-  border:1.5px solid #d1d5db;
-  border-radius:8px;
-  font-family:monospace;
-  font-size:12px;
-  color:#333;
-  outline:none;
-  min-width:0;
-  background:#fff;
-  transition:.2s;
-}
-
-.modal-url-row input:focus{
-  border-color:var(--orange);
-  box-shadow:0 0 0 3px rgba(255,94,58,.1);
-}
-
-.modal-url-row button{
-  padding:0 24px;
-  background:linear-gradient(135deg,var(--red),var(--orange));
-  color:#fff;
+.modal-text-btn{
+  background:transparent;
   border:none;
-  border-radius:8px;
+  color:#555;
   font-family:var(--font-body);
-  font-size:13px;
-  font-weight:bold;
+  font-size:14px;
+  letter-spacing:1.5px;
   cursor:pointer;
-  transition:.25s;
-  letter-spacing:1px;
-  white-space:nowrap;
-  box-shadow:0 4px 12px rgba(217,56,40,.3);
+  padding:6px 14px;
+  transition:color .2s;
 }
 
-.modal-url-row button:hover{
-  background:linear-gradient(135deg,var(--orange),var(--red));
-  transform:translateY(-1px);
-  box-shadow:0 6px 18px rgba(217,56,40,.4);
-}
-
-.modal-url-row button:active{
-  transform:translateY(0);
-}
+.modal-text-btn:hover{color:var(--red)}
+.modal-text-btn:active{transform:scale(.96)}
 
 /* FOOTER */
 
@@ -865,7 +814,6 @@ h1{
   .btn-open{
     padding:0 10px;
     font-size:10px;
-    gap:4px;
   }
   .modal-box-inner{
     clip-path:polygon(
@@ -875,19 +823,13 @@ h1{
       0 100%, 0 18px
     );
   }
-  .modal-close{
-    width:38px;
-    height:38px;
-    font-size:20px;
+  .modal-actions{
+    gap:24px;
+    padding:14px;
   }
-}
-
-@media(max-width:380px){
-  .modal-url-row{
-    flex-direction:column;
-  }
-  .modal-url-row button{
-    padding:10px;
+  .modal-text-btn{
+    font-size:13px;
+    letter-spacing:1.2px;
   }
 }
 </style>
@@ -957,16 +899,15 @@ h1{
 </footer>
 
 <!-- MODAL PREVIEW -->
-
 <div class="modal-overlay" id="previewModal">
   <div class="modal-wrap">
-    <button class="modal-close" id="modalClose" type="button" aria-label="Đóng">×</button>
     <div class="modal-box">
       <div class="modal-box-inner">
+        <input class="modal-link" id="modalUrlInput" readonly>
         <div class="modal-media" id="modalMedia"></div>
-        <div class="modal-url-row">
-          <input type="text" id="modalUrlInput" readonly>
-          <button id="modalCopyBtn" type="button">COPY</button>
+        <div class="modal-actions">
+          <button class="modal-text-btn" id="modalCopyBtn" type="button">COPY</button>
+          <button class="modal-text-btn" id="modalCloseBtn" type="button">ĐÓNG</button>
         </div>
       </div>
     </div>
@@ -989,6 +930,8 @@ const ALLOWED_EXTS = [
 ];
 const MAX_CONCURRENT = 5;
 const MAX_RETRIES = 5;
+const SDK_LOAD_TIMEOUT = 15000;       // 15s
+const UPLOAD_TIMEOUT = 15 * 60 * 1000; // 15 phút
 
 const $ = id => document.getElementById(id);
 
@@ -1014,8 +957,8 @@ const globalFill = $("globalProgressFill");
 const previewModal = $("previewModal");
 const modalMedia = $("modalMedia");
 const modalUrlInput = $("modalUrlInput");
-const modalClose = $("modalClose");
 const modalCopyBtn = $("modalCopyBtn");
+const modalCloseBtn = $("modalCloseBtn");
 
 let uploads = [];
 let stagedFiles = [];
@@ -1030,7 +973,22 @@ let toastTimer = null;
 let modalCurrentUrl = "";
 
 /* =====================================================
-   TẢI THƯ VIỆN VERCEL BLOB
+   TIMEOUT WRAPPER
+   ===================================================== */
+
+function withTimeout(promise, ms, message){
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message || "timeout")), ms);
+  });
+  return Promise.race([
+    promise.finally(() => clearTimeout(timer)),
+    timeout
+  ]);
+}
+
+/* =====================================================
+   TẢI THƯ VIỆN VERCEL BLOB (có preload + timeout)
    ===================================================== */
 
 async function loadUploadSDK(){
@@ -1042,29 +1000,27 @@ async function loadUploadSDK(){
 
     try{
 
-      const module = await import(
-        "https://esm.sh/@vercel/blob@2.8.0/client"
+      const module = await withTimeout(
+        import("https://esm.sh/@vercel/blob@2.8.0/client"),
+        SDK_LOAD_TIMEOUT,
+        "Tải thư viện upload quá lâu."
       );
 
       if(typeof module.upload !== "function"){
-        throw new Error(
-          "Không tìm thấy hàm upload của Vercel Blob."
-        );
+        throw new Error("Không tìm thấy hàm upload của Vercel Blob.");
       }
 
       uploadFunction = module.upload;
-
       return uploadFunction;
 
     }catch(error){
 
-      console.error("SDK ERROR:",error);
+      console.error("SDK ERROR:", error);
       sdkLoading = null;
 
       throw new Error(
-        "Không tải được thư viện upload. Hãy kiểm tra kết nối mạng."
+        "Không tải được thư viện upload. Kiểm tra kết nối mạng rồi thử lại."
       );
-
     }
 
   })();
@@ -1122,14 +1078,14 @@ function isVideoFile(file){
 }
 
 function delay(ms){
-  return new Promise(resolve => setTimeout(resolve,ms));
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 function showToast(message){
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"),3000);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
 }
 
 function getErrorMessage(error){
@@ -1140,7 +1096,8 @@ function getErrorMessage(error){
     return "API không cấp được token upload. Kiểm tra backend Vercel.";
   if(msg.includes("failed to fetch") || msg.includes("networkerror") || msg.includes("network error") || msg.includes("load failed"))
     return "Không kết nối được máy chủ. Kiểm tra mạng, CORS và API.";
-  if(msg.includes("timeout")) return "Máy chủ phản hồi quá chậm.";
+  if(msg.includes("timeout") || msg.includes("quá lâu"))
+    return "Máy chủ phản hồi quá chậm. Thử lại sau.";
   if(msg.includes("unauthorized") || msg.includes("401")) return "API từ chối xác thực. Kiểm tra token.";
   if(msg.includes("forbidden") || msg.includes("403")) return "Không có quyền upload lên Blob.";
   if(msg.includes("not found") || msg.includes("404")) return "Không tìm thấy API upload /api/upload.";
@@ -1158,7 +1115,7 @@ async function copyText(text){
       return true;
     }
   }catch(error){
-    console.warn("Clipboard API:",error);
+    console.warn("Clipboard API:", error);
   }
   try{
     const textarea = document.createElement("textarea");
@@ -1172,7 +1129,7 @@ async function copyText(text){
     textarea.remove();
     return success;
   }catch(error){
-    console.error("COPY ERROR:",error);
+    console.error("COPY ERROR:", error);
     return false;
   }
 }
@@ -1185,17 +1142,17 @@ function makeMediaElement(file, src, className){
     video.muted = true;
     video.playsInline = true;
     video.preload = "metadata";
-    video.addEventListener("loadedmetadata",() => {
+    video.addEventListener("loadedmetadata", () => {
       try{
         video.currentTime = Math.min(0.1, (video.duration || 0) * 0.1);
       }catch(_){}
     });
-    video.addEventListener("error",() => {
+    video.addEventListener("error", () => {
       const ph = document.createElement("img");
       if(className) ph.className = className;
       ph.src = IMAGE_SERVER + "/images/AVATA_AZERST.png";
       ph.alt = "";
-      if(video.parentNode) video.parentNode.replaceChild(ph,video);
+      if(video.parentNode) video.parentNode.replaceChild(ph, video);
     });
     return video;
   }
@@ -1213,7 +1170,7 @@ function makeMediaElement(file, src, className){
    TẠO ITEM KẾT QUẢ
    ===================================================== */
 
-function createItem(file,filename){
+function createItem(file, filename){
 
   const id = ++idCounter;
 
@@ -1262,8 +1219,8 @@ function createItem(file,filename){
   retry.type = "button";
   retry.textContent = "Thử lại";
 
-  info.append(name,status,track,retry);
-  top.append(thumb,info);
+  info.append(name, status, track, retry);
+  top.append(thumb, info);
 
   const urlBox = document.createElement("div");
   urlBox.className = "url-box";
@@ -1284,15 +1241,13 @@ function createItem(file,filename){
   copyButton.className = "btn-copy";
   copyButton.dataset.copy = id;
   copyButton.type = "button";
-  copyButton.innerHTML =
-    `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> COPY`;
+  copyButton.textContent = "COPY";
 
   const openButton = document.createElement("button");
   openButton.className = "btn-open";
   openButton.dataset.open = id;
   openButton.type = "button";
-  openButton.innerHTML =
-    `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> MỞ`;
+  openButton.textContent = "MỞ";
 
   urlActions.append(copyButton, openButton);
   urlGroup.append(urlInput, urlActions);
@@ -1304,9 +1259,9 @@ function createItem(file,filename){
   removeButton.type = "button";
   removeButton.textContent = "×";
 
-  div.append(top,urlBox,removeButton);
+  div.append(top, urlBox, removeButton);
 
-  return {div,id};
+  return {div, id};
 }
 
 /* =====================================================
@@ -1324,7 +1279,7 @@ function renderStagedFiles(){
 
   stagingSection.style.display = "flex";
 
-  stagedFiles.forEach((item,index) => {
+  stagedFiles.forEach((item, index) => {
 
     const div = document.createElement("div");
     div.className = "stage-item";
@@ -1348,7 +1303,7 @@ function renderStagedFiles(){
     input.placeholder = "Nhập tên file muốn lưu...";
     input.value = item.name;
 
-    input.addEventListener("input",() => {
+    input.addEventListener("input", () => {
       item.name = input.value;
     });
 
@@ -1357,7 +1312,7 @@ function renderStagedFiles(){
     ext.textContent = (isVideoFile(item.file) ? "Video" : "Ảnh") +
       " — Định dạng: ." + getExt(item.file);
 
-    info.append(original,input,ext);
+    info.append(original, input, ext);
 
     const remove = document.createElement("button");
     remove.className = "stage-remove";
@@ -1365,14 +1320,14 @@ function renderStagedFiles(){
     remove.textContent = "×";
     remove.title = "Xóa file này";
 
-    remove.addEventListener("click",() => {
+    remove.addEventListener("click", () => {
       URL.revokeObjectURL(item.preview);
-      stagedFiles.splice(index,1);
+      stagedFiles.splice(index, 1);
       renderStagedFiles();
       showToast("Đã xóa file khỏi danh sách!");
     });
 
-    top.append(media,info,remove);
+    top.append(media, info, remove);
     div.appendChild(top);
     stagingList.appendChild(div);
   });
@@ -1384,7 +1339,7 @@ function renderStagedFiles(){
    ĐỒNG BỘ TÊN
    ===================================================== */
 
-btnBulkName.addEventListener("click",() => {
+btnBulkName.addEventListener("click", () => {
 
   if(stagedFiles.length === 0){
     showToast("Chưa có file nào trong danh sách!");
@@ -1400,15 +1355,15 @@ btnBulkName.addEventListener("click",() => {
 
   const baseName = cleanName(raw) || "file";
 
-  stagedFiles.forEach((item,index) => {
+  stagedFiles.forEach((item, index) => {
     item.name = index === 0 ? baseName : `${baseName}_${index + 1}`;
   });
 
-  stagingList.querySelectorAll(".stage-name-input").forEach((inputEl,i) => {
+  stagingList.querySelectorAll(".stage-name-input").forEach((inputEl, i) => {
     if(stagedFiles[i]) inputEl.value = stagedFiles[i].name;
   });
 
-  showToast(`Đã đồng bộ tên cho ${stagedFiles.length} file (${baseName}, ${baseName}_2, ...)`);
+  showToast(`Đã đồng bộ tên cho ${stagedFiles.length} file`);
 });
 
 /* =====================================================
@@ -1443,10 +1398,10 @@ function handleFiles(inputFiles){
         continue;
       }
 
-      const originalName = file.name.replace(/\.[^.]+$/,"");
+      const originalName = file.name.replace(/\.[^.]+$/, "");
       const preview = URL.createObjectURL(file);
 
-      stagedFiles.push({ file, name:cleanName(originalName), preview });
+      stagedFiles.push({ file, name: cleanName(originalName), preview });
       addedCount++;
     }
 
@@ -1458,7 +1413,7 @@ function handleFiles(inputFiles){
     }
 
   }catch(error){
-    console.error("HANDLE FILE ERROR:",error);
+    console.error("HANDLE FILE ERROR:", error);
     showToast("Lỗi khi thêm file!");
   }
 }
@@ -1506,8 +1461,7 @@ function updateUI(){
   btnCopyAll.textContent = `SAO CHÉP TẤT CẢ LINK (${success}/${total})`;
 }
 
-function setStatus(id,message,type=""){
-
+function setStatus(id, message, type=""){
   const element = $(`st-${id}`);
   if(!element) return;
 
@@ -1522,7 +1476,7 @@ function setStatus(id,message,type=""){
 }
 
 /* =====================================================
-   UPLOAD MỘT FILE
+   UPLOAD MỘT FILE (có timeout + retry)
    ===================================================== */
 
 async function uploadSingle(entry){
@@ -1545,7 +1499,7 @@ async function uploadSingle(entry){
   const retryBtn = itemEl.querySelector(".btn-retry");
 
   entry.status = "uploading";
-  setStatus(id,"Đang kết nối máy chủ...");
+  setStatus(id, "Đang kết nối máy chủ...");
 
   if(retryBtn) retryBtn.style.display = "none";
   trackEl.style.display = "block";
@@ -1568,20 +1522,24 @@ async function uploadSingle(entry){
 
       const upload = await loadUploadSDK();
 
-      const result = await upload(
-        `images/${filename}`,
-        file,
-        {
-          access:"public",
-          handleUploadUrl: IMAGE_SERVER + "/api/upload",
-          multipart:true,
-          onUploadProgress(progress){
-            if(!progress || !document.body.contains(itemEl)) return;
-            const percent = Math.max(0, Math.min(100, Math.round(progress.percentage || 0)));
-            fillEl.style.width = percent + "%";
-            setStatus(id, `Đang tải lên... ${percent}%`);
+      const result = await withTimeout(
+        upload(
+          `images/${filename}`,
+          file,
+          {
+            access: "public",
+            handleUploadUrl: IMAGE_SERVER + "/api/upload",
+            multipart: true,
+            onUploadProgress(progress){
+              if(!progress || !document.body.contains(itemEl)) return;
+              const percent = Math.max(0, Math.min(100, Math.round(progress.percentage || 0)));
+              fillEl.style.width = percent + "%";
+              setStatus(id, `Đang tải lên... ${percent}%`);
+            }
           }
-        }
+        ),
+        UPLOAD_TIMEOUT,
+        "Upload quá thời gian cho phép."
       );
 
       if(!result || !result.url){
@@ -1613,7 +1571,7 @@ async function uploadSingle(entry){
       if(attempt < MAX_RETRIES){
         setStatus(id, `Kết nối thất bại. Đang thử lại (${attempt}/${MAX_RETRIES})...`);
         fillEl.style.background = "#ffaa00";
-        await delay(Math.min(attempt * 1500,6000));
+        await delay(Math.min(attempt * 1500, 6000));
         if(!document.body.contains(itemEl)){
           entry.status = "removed";
           return;
@@ -1650,7 +1608,7 @@ function processQueue(){
 
     uploadSingle(item)
       .catch(error => {
-        console.error("QUEUE ERROR:",error);
+        console.error("QUEUE ERROR:", error);
         item.status = "error";
         setStatus(item.id, "Lỗi: " + getErrorMessage(error), "err");
         const retry = filesList.querySelector(`[data-retry="${item.id}"]`);
@@ -1669,7 +1627,7 @@ function processQueue(){
    XỬ LÝ FILE
    ===================================================== */
 
-btnProcess.addEventListener("click",async() => {
+btnProcess.addEventListener("click", async() => {
 
   if(processing) return;
 
@@ -1705,18 +1663,18 @@ btnProcess.addEventListener("click",async() => {
 
       existingNames.add(filename.toLowerCase());
 
-      const {div,id} = createItem(item.file, filename);
+      const { div, id } = createItem(item.file, filename);
       filesList.appendChild(div);
 
       const isVideo = isVideoFile(item.file);
 
       if(isVideo){
-        uploads.push({ id, file:item.file, filename, url:null, status:"updating" });
+        uploads.push({ id, file: item.file, filename, url: null, status: "updating" });
         setStatus(id, "ĐANG CẬP NHẬT TÍNH NĂNG", "warn");
         const track = $(`track-${id}`);
         if(track) track.style.display = "none";
       }else{
-        uploads.push({ id, file:item.file, filename, url:null, status:"pending" });
+        uploads.push({ id, file: item.file, filename, url: null, status: "pending" });
       }
 
       URL.revokeObjectURL(item.preview);
@@ -1743,7 +1701,7 @@ btnProcess.addEventListener("click",async() => {
     }
 
   }catch(error){
-    console.error("PROCESS ERROR:",error);
+    console.error("PROCESS ERROR:", error);
     showToast("Có lỗi khi xử lý file!");
   }finally{
     processing = false;
@@ -1758,20 +1716,20 @@ btnProcess.addEventListener("click",async() => {
    CHỌN FILE & KÉO THẢ
    ===================================================== */
 
-fileInput.addEventListener("change",event => {
+fileInput.addEventListener("change", event => {
   handleFiles(event.target.files);
 });
 
-dropZone.addEventListener("dragover",event => {
+dropZone.addEventListener("dragover", event => {
   event.preventDefault();
   dropZone.classList.add("dragover");
 });
 
-dropZone.addEventListener("dragleave",() => {
+dropZone.addEventListener("dragleave", () => {
   dropZone.classList.remove("dragover");
 });
 
-dropZone.addEventListener("drop",event => {
+dropZone.addEventListener("drop", event => {
   event.preventDefault();
   dropZone.classList.remove("dragover");
   if(event.dataTransfer?.files) handleFiles(event.dataTransfer.files);
@@ -1812,7 +1770,7 @@ function closePreviewModal(){
   document.body.style.overflow = "";
 }
 
-modalClose.addEventListener("click", closePreviewModal);
+modalCloseBtn.addEventListener("click", closePreviewModal);
 
 previewModal.addEventListener("click", event => {
   if(event.target === previewModal) closePreviewModal();
@@ -1834,7 +1792,7 @@ modalCopyBtn.addEventListener("click", async() => {
    COPY / MỞ / XÓA / THỬ LẠI
    ===================================================== */
 
-filesList.addEventListener("click",async event => {
+filesList.addEventListener("click", async event => {
 
   const copyBtn = event.target.closest("[data-copy]");
   const openBtn = event.target.closest("[data-open]");
@@ -1924,7 +1882,7 @@ filesList.addEventListener("click",async event => {
    SAO CHÉP TẤT CẢ
    ===================================================== */
 
-btnCopyAll.addEventListener("click",async() => {
+btnCopyAll.addEventListener("click", async() => {
 
   const successfulFiles = uploads.filter(item => item.status === "success" && item.url);
 
@@ -1934,8 +1892,8 @@ btnCopyAll.addEventListener("click",async() => {
   }
 
   const formattedText = successfulFiles
-    .map((item,index) => {
-      const nameOnly = item.filename.replace(/\.[^.]+$/,"");
+    .map((item, index) => {
+      const nameOnly = item.filename.replace(/\.[^.]+$/, "");
       return `${index + 1}. ${nameOnly}\n-- LINK : ${item.url}`;
     })
     .join("\n\n");
@@ -1948,11 +1906,16 @@ btnCopyAll.addEventListener("click",async() => {
 });
 
 /* =====================================================
-   KHỞI TẠO
+   KHỞI TẠO + PRELOAD SDK
    ===================================================== */
 
 updateUI();
 updateGlobalProgress();
+
+// Preload SDK ngay khi trang vừa load → lúc upload không phải chờ
+loadUploadSDK().catch(() => {
+  console.warn("SDK preload thất bại, sẽ thử lại khi upload.");
+});
 
 console.log("AZERST UPLOAD READY");
 
